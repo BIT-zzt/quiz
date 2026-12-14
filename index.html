@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人工智能与计算科学 · 刷题</title>
+<meta name="description" content="人工智能与计算科学课程刷题终端：254 道单选 / 判断 / 填空题，含错题本、专题统计与模拟考试。">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EADA'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%231E3A8A' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   人工智能与计算科学 · 刷题终端
+   设计语言：构成主义学术海报 —— 暖纸白 / 墨黑 / 靛蓝，
+   硬边框、零圆角、衬线标题、等宽数字、偏移硬阴影。
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --paper: #F1EADA;
+  --paper-2: #E8DFCB;
+  --paper-3: #DED3B9;
+  --ink: #14120E;
+  --ink-2: #4A4438;
+  --ink-3: #7C7361;
+  --line: #CBBFA4;
+  --accent: #1E3A8A;
+  --accent-2: #B3341F;
+  --accent-fg: #F6F1E4;
+  --ok: #14624A;
+  --ok-bg: rgba(20, 98, 74, .10);
+  --bad: #A82A1B;
+  --bad-bg: rgba(168, 42, 27, .10);
+  --warn: #8A5D0A;
+  --shadow: 4px 4px 0 rgba(20, 18, 14, .14);
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --f-head: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --f-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --f-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Consolas, "Courier New", monospace;
+  --fs: 16px;
+  --wrap: 780px;
+}
+
+html[data-theme="dark"] {
+  --paper: #13120F;
+  --paper-2: #1C1A15;
+  --paper-3: #272420;
+  --ink: #F0E9DA;
+  --ink-2: #BDB3A0;
+  --ink-3: #8B8271;
+  --line: #35312A;
+  --accent: #8FB0FF;
+  --accent-2: #FF7C60;
+  --accent-fg: #13120F;
+  --ok: #5EC79A;
+  --ok-bg: rgba(94, 199, 154, .12);
+  --bad: #FF7C60;
+  --bad-bg: rgba(255, 124, 96, .12);
+  --warn: #E0AC4B;
+  --shadow: 4px 4px 0 rgba(0, 0, 0, .5);
+  --shadow-hard: 4px 4px 0 rgba(240, 233, 218, .22);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--fs);
+  line-height: 1.7;
+  letter-spacing: .01em;
+  background-image:
+    linear-gradient(rgba(20,18,14,.022) 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+html[data-theme="dark"] body {
+  background-image: linear-gradient(rgba(240,233,218,.022) 1px, transparent 1px);
+}
+
+.wrap {
+  width: 100%; max-width: var(--wrap); margin: 0 auto;
+  padding-left: 20px; padding-right: 20px;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar { position: sticky; top: 0; z-index: 40; }
+
+.hdr { background: var(--accent); color: var(--accent-fg); border-bottom: 2px solid var(--ink); }
+.hdr-in { display: flex; align-items: center; gap: 12px; padding: 11px 20px; }
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mark {
+  width: 26px; height: 26px; flex: none;
+  background: var(--accent-fg);
+  box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--accent-fg);
+  transform: rotate(45deg);
+}
+.brand b {
+  display: block; font-family: var(--f-head); font-size: 17px; font-weight: 700;
+  letter-spacing: .06em; line-height: 1.15; white-space: nowrap;
+}
+.brand small {
+  display: block; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .34em;
+  opacity: .72; text-transform: uppercase; line-height: 1.5;
+}
+.hdr-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.chip {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em;
+  border: 1.5px solid currentColor; padding: 2px 8px; white-space: nowrap;
+}
+.iconbtn {
+  font-family: var(--f-mono); font-size: 12px; line-height: 1;
+  background: transparent; color: inherit; border: 1.5px solid currentColor;
+  padding: 5px 8px; cursor: pointer; transition: background .15s, color .15s;
+}
+.iconbtn:hover { background: var(--accent-fg); color: var(--accent); }
+
+/* ---------- 页签 ---------- */
+.tabs { background: var(--paper); border-bottom: 2px solid var(--ink); }
+.tabs .wrap { display: flex; gap: 4px; padding: 0 14px; overflow-x: auto; scrollbar-width: none; }
+.tabs .wrap::-webkit-scrollbar { display: none; }
+.tab {
+  appearance: none; background: none; border: 0; cursor: pointer;
+  font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .16em;
+  color: var(--ink-3); padding: 11px 10px 9px; position: relative;
+  text-transform: uppercase; white-space: nowrap; transition: color .15s;
+}
+.tab:hover { color: var(--ink); }
+.tab.on { color: var(--ink); }
+.tab.on::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: -2px;
+  height: 3px; background: var(--accent-2);
+}
+.tab .dot {
+  display: inline-block; min-width: 15px; margin-left: 4px; padding: 0 4px;
+  font-size: 10px; line-height: 15px; text-align: center;
+  background: var(--accent-2); color: #FFF6EC; border-radius: 8px;
+}
+
+/* ---------- 通用 ---------- */
+main { flex: 1 0 auto; padding-top: 24px; padding-bottom: 40px; }
+.sec {
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .26em;
+  color: var(--ink-3); text-transform: uppercase; margin: 26px 0 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.card {
+  background: var(--paper-2); border: 2px solid var(--ink);
+  box-shadow: var(--shadow); padding: 18px;
+}
+.card + .card { margin-top: 14px; }
+.btn {
+  appearance: none; cursor: pointer; font-family: var(--f-mono);
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink); padding: 10px 14px;
+  box-shadow: 3px 3px 0 rgba(20,18,14,.16);
+  transition: transform .1s, box-shadow .1s, background .15s, color .15s;
+}
+html[data-theme="dark"] .btn { box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--ink); }
+.btn.primary:hover { background: var(--accent-2); color: #FFF6EC; }
+.btn.ghost { background: transparent; box-shadow: none; }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.btn.sm { font-size: 11px; padding: 7px 10px; }
+
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.dim { color: var(--ink-3); }
+.tag {
+  display: inline-block; font-family: var(--f-mono); font-size: 10px;
+  letter-spacing: .1em; border: 1.5px solid var(--line);
+  color: var(--ink-3); padding: 1px 6px; vertical-align: middle;
+}
+
+/* ---------- 首页 ---------- */
+.hero {
+  border: 2px solid var(--ink); background: var(--paper-2);
+  box-shadow: var(--shadow); padding: 22px 20px 18px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px;
+  background: repeating-linear-gradient(45deg, var(--accent-2) 0 3px, transparent 3px 9px);
+  opacity: .18;
+}
+.hero h1 {
+  margin: 0 0 4px; font-family: var(--f-head); font-size: 27px; line-height: 1.25;
+  letter-spacing: .03em;
+}
+.hero .sub {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .22em;
+  color: var(--accent-2); text-transform: uppercase; margin-bottom: 14px;
+}
+.hero p { margin: 0; color: var(--ink-2); font-size: 14.5px; max-width: 46ch; }
+
+.k4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 18px;
+  border-top: 2px solid var(--ink); padding-top: 14px; }
+.k4 .k { padding: 0 10px; border-left: 1px solid var(--line); }
+.k4 .k:first-child { border-left: 0; padding-left: 0; }
+.k4 .n { font-family: var(--f-mono); font-size: 25px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.k4 .n small { font-size: 12px; color: var(--ink-3); margin-left: 2px; }
+.k4 .l { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; letter-spacing: .04em; }
+
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode {
+  appearance: none; cursor: pointer; text-align: left;
+  background: var(--paper-2); border: 2px solid var(--ink);
+  padding: 14px 15px; box-shadow: var(--shadow); position: relative;
+  transition: transform .12s, box-shadow .12s, background .15s;
+  color: inherit; font-family: inherit;
+}
+.mode:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 rgba(20,18,14,.18); }
+html[data-theme="dark"] .mode:hover { box-shadow: 6px 6px 0 rgba(0,0,0,.55); }
+.mode:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(20,18,14,.18); }
+.mode .t {
+  display: flex; align-items: baseline; gap: 8px;
+  font-family: var(--f-head); font-size: 17px; font-weight: 700; letter-spacing: .04em;
+}
+.mode .t .idx { font-family: var(--f-mono); font-size: 10px; color: var(--accent-2); letter-spacing: .16em; }
+.mode .d { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; line-height: 1.55; }
+.mode.solid { background: var(--ink); color: var(--paper); }
+.mode.solid .d { color: rgba(241,234,218,.62); }
+.mode.solid .t .idx { color: var(--accent-2); }
+html[data-theme="dark"] .mode.solid { background: var(--accent); color: var(--accent-fg); }
+html[data-theme="dark"] .mode.solid .d { color: rgba(19,18,15,.62); }
+
+/* ---------- 专题列表 ---------- */
+.chaps { border: 2px solid var(--ink); background: var(--paper-2); box-shadow: var(--shadow); }
+.chap {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
+  padding: 11px 15px; border-top: 1px solid var(--line); cursor: pointer;
+  background: none; border-left: 0; border-right: 0; border-bottom: 0; width: 100%;
+  text-align: left; color: inherit; font-family: inherit; transition: background .12s;
+}
+.chap:first-child { border-top: 0; }
+.chap:hover { background: var(--paper-3); }
+.chap .nm { font-size: 14.5px; letter-spacing: .02em; }
+.chap .nm .c { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); margin-left: 6px; }
+.chap .pct { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
+.chap .bar { grid-column: 1 / -1; height: 4px; background: var(--paper-3); position: relative; overflow: hidden; }
+.chap .bar i {
+  position: absolute; inset: 0 auto 0 0; background: var(--accent);
+  transition: width .4s cubic-bezier(.2,.8,.2,1);
+}
+.chap .bar i.hatch { background: repeating-linear-gradient(135deg, var(--accent-2) 0 3px, transparent 3px 6px); }
+
+/* ---------- 刷题 ---------- */
+.qtop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.qtop .sp { flex: 1; }
+.qmeta { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
+.progress { height: 6px; background: var(--paper-3); border: 1.5px solid var(--ink); position: relative; margin-bottom: 16px; }
+.progress i { position: absolute; inset: 0 auto 0 0; background: var(--accent); transition: width .3s ease; }
+
+.qcard { background: var(--paper-2); border: 2px solid var(--ink); box-shadow: var(--shadow); padding: 20px; }
+.qtype {
+  display: inline-block; font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em;
+  background: var(--ink); color: var(--paper); padding: 2px 8px; margin-bottom: 12px;
+}
+.qstem { font-family: var(--f-head); font-size: 19px; line-height: 1.62; letter-spacing: .02em; margin: 0 0 18px; }
+.qstem.fill-blank { font-size: 18px; }
+
+.opt {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  background: var(--paper); border: 2px solid var(--ink);
+  padding: 12px 14px; margin-bottom: 9px; cursor: pointer;
+  font-family: var(--f-body); font-size: 15px; line-height: 1.6; text-align: left;
+  color: inherit; transition: background .13s, transform .1s, border-color .13s;
+}
+.opt:hover:not(:disabled) { background: var(--paper-3); transform: translateX(2px); }
+.opt:disabled { cursor: default; }
+.opt .k {
+  font-family: var(--f-mono); font-size: 12px; line-height: 1; flex: none;
+  width: 22px; height: 22px; display: grid; place-items: center;
+  border: 1.5px solid var(--ink); margin-top: 2px; background: var(--paper-2);
+}
+.opt .x { flex: 1; }
+.opt.sel { background: var(--accent); color: var(--accent-fg); border-color: var(--ink); }
+.opt.sel .k { background: var(--accent-fg); color: var(--accent); border-color: var(--accent-fg); }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+.opt.ok .k { background: var(--ok); color: var(--paper); border-color: var(--ok); }
+.opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+.opt.bad .k { background: var(--bad); color: var(--paper); border-color: var(--bad); }
+.opt.fade { opacity: .5; }
+
+.fillrow { display: flex; gap: 10px; }
+.fillrow input {
+  flex: 1; font-family: var(--f-mono); font-size: 16px; letter-spacing: .06em;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink);
+  padding: 11px 13px; outline: none;
+}
+.fillrow input:focus { box-shadow: 0 0 0 3px var(--ok-bg); border-color: var(--accent); }
+
+.fb { margin-top: 16px; border: 2px solid var(--ink); background: var(--paper); padding: 14px 16px; }
+.fb.ok { border-left: 6px solid var(--ok); }
+.fb.bad { border-left: 6px solid var(--bad); }
+.fb .hd {
+  display: flex; align-items: center; gap: 8px; font-family: var(--f-mono);
+  font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px;
+}
+.fb.ok .hd { color: var(--ok); }
+.fb.bad .hd { color: var(--bad); }
+.fb .ans { font-size: 14.5px; margin-bottom: 6px; }
+.fb .ans b { font-family: var(--f-mono); letter-spacing: .04em; }
+.fb .why { font-size: 14px; color: var(--ink-2); line-height: 1.72; border-top: 1px dashed var(--line); padding-top: 9px; margin-top: 9px; }
+.fb .src { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); margin-top: 8px; letter-spacing: .08em; }
+
+.dock {
+  position: sticky; bottom: 0; margin-top: 18px; padding: 12px 0;
+  background: linear-gradient(to top, var(--paper) 72%, transparent);
+  display: flex; gap: 10px; align-items: center;
+}
+.dock .sp { flex: 1; }
+.dock .btn { flex: none; }
+
+.exam-top {
+  display: flex; align-items: center; gap: 12px; border: 2px solid var(--ink);
+  background: var(--ink); color: var(--paper); padding: 9px 14px; margin: 2px 0 14px;
+}
+.exam-top .clock { font-family: var(--f-mono); font-size: 20px; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.exam-top .clock.low { color: var(--accent-2); }
+.exam-top .lb { font-family: var(--f-mono); font-size: 10px; letter-spacing: .22em; opacity: .6; }
+
+/* ---------- 结果 ---------- */
+.score { text-align: center; padding: 26px 20px 20px; }
+.score .big { font-family: var(--f-mono); font-size: 62px; line-height: 1; letter-spacing: -.02em; }
+.score .big small { font-size: 18px; color: var(--ink-3); }
+.score .verdict {
+  font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .3em; margin-top: 12px;
+  text-transform: uppercase; color: var(--accent-2);
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.rowline { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.rowline:first-child { border-top: 0; }
+.rowline .nm { flex: 1; }
+.rowline .v { font-family: var(--f-mono); font-size: 12.5px; }
+
+/* ---------- 列表（错题/收藏） ---------- */
+.list-item {
+  border: 2px solid var(--ink); background: var(--paper-2); padding: 13px 15px;
+  margin-bottom: 10px; box-shadow: 3px 3px 0 rgba(20,18,14,.10);
+}
+html[data-theme="dark"] .list-item { box-shadow: 3px 3px 0 rgba(0,0,0,.45); }
+.list-item .st { font-size: 14.5px; line-height: 1.6; font-family: var(--f-head); }
+.list-item .an { font-size: 13px; color: var(--ink-2); margin-top: 5px; }
+.list-item .an b { font-family: var(--f-mono); font-size: 12.5px; color: var(--ok); }
+.list-item .mt { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.list-item .mt .sp { flex: 1; }
+.wrong-n { font-family: var(--f-mono); font-size: 11px; color: var(--bad); border: 1.5px solid var(--bad); padding: 0 5px; }
+
+/* ---------- 统计 ---------- */
+.k2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bigstat { border: 2px solid var(--ink); background: var(--paper-2); box-shadow: var(--shadow); padding: 16px; }
+.bigstat .n { font-family: var(--f-mono); font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bigstat .n small { font-size: 14px; color: var(--ink-3); }
+.bigstat .l { font-size: 12px; color: var(--ink-3); letter-spacing: .04em; }
+
+.days { display: flex; align-items: flex-end; gap: 6px; height: 96px; margin-top: 12px; }
+.days .d { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; height: 100%; }
+.days .d i {
+  width: 100%; max-width: 46px; margin: 0 auto; background: var(--accent); min-height: 2px; display: block;
+  transition: height .4s cubic-bezier(.2,.8,.2,1);
+}
+.days .d.zero i { background: var(--paper-3); }
+.days .d b { font-family: var(--f-mono); font-size: 10px; font-weight: 400; color: var(--ink-2); }
+.days .d span { font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-3); }
+
+/* ---------- 设置 ---------- */
+.setrow {
+  display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line);
+}
+.setrow:first-child { border-top: 0; }
+.setrow .tx { flex: 1; }
+.setrow .tx b { font-weight: 600; font-size: 14.5px; display: block; }
+.setrow .tx span { font-size: 12px; color: var(--ink-3); }
+.sw {
+  appearance: none; width: 48px; height: 26px; border: 2px solid var(--ink);
+  background: var(--paper-3); position: relative; cursor: pointer; flex: none; padding: 0;
+}
+.sw::after {
+  content: ""; position: absolute; top: 1px; left: 1px; width: 20px; height: 20px;
+  background: var(--ink); transition: transform .18s;
+}
+.sw.on { background: var(--accent); }
+.sw.on::after { transform: translateX(22px); background: var(--accent-fg); }
+input[type="range"] { accent-color: var(--accent); width: 140px; }
+select.sel2 {
+  font-family: var(--f-mono); font-size: 12px; background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink); padding: 6px 8px;
+}
+
+/* ---------- 空状态 ---------- */
+.empty { text-align: center; padding: 46px 20px; border: 2px dashed var(--line); color: var(--ink-3); }
+.empty .e1 { font-family: var(--f-head); font-size: 19px; color: var(--ink-2); margin-bottom: 6px; }
+.empty .e2 { font-size: 13px; }
+
+/* ---------- 页脚 ---------- */
+.foot { flex: none; padding-top: 22px; padding-bottom: 34px; }
+.foot-note {
+  border-top: 2px solid var(--ink); padding-top: 12px;
+  font-size: 12px; color: var(--ink-3); line-height: 1.75;
+}
+.foot-note b { font-family: var(--f-mono); letter-spacing: .1em; color: var(--ink-2); }
+
+/* ---------- toast ---------- */
+#toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
+  background: var(--ink); color: var(--paper); font-family: var(--f-mono);
+  font-size: 12px; letter-spacing: .08em; padding: 10px 16px; border: 2px solid var(--paper);
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 90;
+}
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 动效 ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .22s ease-out both; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  :root { --fs: 15.5px; }
+  .wrap { padding-left: 15px; padding-right: 15px; }
+  .hero h1 { font-size: 22px; }
+  .brand b { font-size: 15px; }
+  .k4 { grid-template-columns: 1fr 1fr; gap: 10px 0; }
+  .k4 .k:nth-child(3) { border-left: 0; padding-left: 0; }
+  .k4 .k:nth-child(n+3) { margin-top: 10px; }
+  .modes { grid-template-columns: 1fr; }
+  .qstem { font-size: 17px; }
+  .score .big { font-size: 48px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .tabs .wrap { padding: 0 8px; }
+  .tab { padding: 10px 8px 8px; font-size: 10.5px; letter-spacing: .1em; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span>
+          <b>人工智能与计算科学</b>
+          <small>Drill Terminal</small>
+        </span>
+      </div>
+      <div class="hdr-right">
+        <span class="chip" id="hdrChip">—</span>
+        <button class="iconbtn" id="themeBtn" data-act="theme" title="切换深色 / 浅色">◐</button>
+      </div>
+    </div>
+  </header>
+  <nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+</div>
+
+<main class="wrap" id="app"></main>
+
+<footer class="wrap foot">
+  <div class="foot-note">
+    <b>题库来源</b>：乐学单元测试（含答案）、MOOC 章节检测（含答案）、2025 期末真题回忆、试卷 D（带解析）、考试题库回忆版。
+    单选 166 · 判断 65 · 填空 23，共 254 题；重复题目已合并，错漏之处以课程教材为准。<br>
+    <b>本地存储</b>：练习进度、错题本与考试记录只保存在本机浏览器（localStorage），不上传任何服务器。
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 自动生成，请勿手改；改动题库请编辑 _work/banks/*.json 后运行 node _work/build.js */
+window.QUIZ_DATA = {"course":"人工智能与计算科学","subtitle":"DRILL TERMINAL","chapters":[{"id":"c01","name":"计算思维与人工智能概述"},{"id":"c02","name":"数据表示与编码"},{"id":"c03","name":"计算机硬件与存储"},{"id":"c04","name":"操作系统与网络"},{"id":"c05","name":"算法与程序设计"},{"id":"c06","name":"搜索与符号逻辑"},{"id":"c07","name":"机器学习"},{"id":"c08","name":"深度学习与神经网络"},{"id":"c09","name":"自然语言处理与大模型"},{"id":"c10","name":"生成式人工智能"},{"id":"c11","name":"行为智能与群智能"},{"id":"c12","name":"多媒体与图形图像"}],"sources":[{"id":"试卷D","name":"试卷D"},{"id":"期末真题","name":"期末真题"},{"id":"乐学","name":"乐学"},{"id":"MOOC","name":"MOOC"},{"id":"回忆版","name":"回忆版"}],"questions":[{"id":"d07","type":"single","ch":"c01","stem":"邱奇、图灵和哥德尔曾断言：一切直觉上能行可计算的函数都可用（ ）计算，反之亦然","src":"试卷D","options":["高级程序设计语言","冯·诺依曼计算机","图灵机","电子计算机"],"answer":[2],"why":"邱奇-图灵论题指出：任何直觉上可计算的函数都可以用图灵机计算。"},{"id":"d16","type":"single","ch":"c01","stem":"在人工智能系统与应用中，企业、政府和研究界等各方需共同努力，推动AI的健康发展，这体现了人工智能在（ ）层面的重要性","src":"试卷D","options":["机器博弈","人工智能与社会","AI辅助程序设计","垂类大模型"],"answer":[1],"why":"题干涉及 AI 伦理、法律与社会影响，属于“人工智能与社会”范畴。"},{"id":"d23","type":"single","ch":"c01","stem":"下列不属于典型科学思维的是（ ）","src":"试卷D","options":["直觉思维","计算思维","实验思维","理论思维"],"answer":[0],"why":"三大科学思维是理论思维（推理演绎）、实验思维（观察实证）和计算思维（设计构造）。"},{"id":"e22","type":"single","ch":"c01","stem":"以下哪项技术不属于人工智能的应用领域？（ ）","src":"期末真题","options":["语音识别","自动驾驶","网络安全防护","数据压缩"],"answer":[3],"why":"数据压缩属于经典的编码/信息论技术，不属于典型 AI 应用。"},{"id":"e42","type":"judge","ch":"c01","stem":"计算机思维是人工智能思维的基础。","src":"期末真题","options":["正确","错误"],"answer":[0],"why":"计算思维提供了抽象、建模与算法化的求解范式，是人工智能思维的基础。"},{"id":"x101","type":"fill","ch":"c01","stem":"从人类认识和改造世界的思维方式出发，科学思维可以分为理论思维、实验思维和（　　）三种。","src":"乐学","answerText":"计算思维","why":"三大科学思维：理论思维（推理演绎）、实验思维（观察实证）、计算思维（设计构造）。"},{"id":"x102","type":"single","ch":"c01","stem":"办公自动化是计算机的一项应用，按计算机应用的分类，它属于（ ）","src":"乐学","options":["科学计算","辅助设计","数据处理","实时控制"],"answer":[2],"why":"办公自动化以文档、表格等信息处理为主，属于数据处理（信息处理）类应用。"},{"id":"x103","type":"single","ch":"c01","stem":"机器人可以根据（ ）从外界得到信息","src":"乐学","options":["学习能力","行为能力","感知能力","思维能力"],"answer":[2],"why":"传感器构成的感知能力是机器人获取外界信息的途径。"},{"id":"x104","type":"single","ch":"c01","stem":"人工智能有三个主要学派，以下不是人工智能主要学派的是（ ）","src":"乐学","options":["行为主义","连接主义","计算主义","符号主义"],"answer":[2],"why":"三大学派是符号主义、连接主义、行为主义；没有“计算主义”这一学派。"},{"id":"x105","type":"judge","ch":"c01","stem":"计算思维主要是计算数学、信息科学和计算机学科的任务，与其他学科关系不大。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"计算思维是与各学科交叉的普适思维方式，被广泛用于生物、经济、人文等领域。"},{"id":"x106","type":"single","ch":"c01","stem":"以下不属于人工智能的技术领域是（ ）","src":"乐学","options":["搜索系统","专家系统","操作系统","问答系统"],"answer":[2],"why":"操作系统是系统软件，不属于人工智能技术领域。"},{"id":"x107","type":"judge","ch":"c01","stem":"图灵机不能计算的问题现代计算机未必不能计算。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"按邱奇-图灵论题，现代计算机的计算能力与图灵机等价，图灵机不可计算的问题计算机也不能计算。"},{"id":"x109","type":"fill","ch":"c01","stem":"被称为“人工智能之父”的科学家是（　　）。","src":"乐学","answerText":"图灵","alts":["艾伦·图灵","Alan Turing","阿兰·图灵"],"why":"图灵提出图灵机模型与图灵测试，被称为人工智能之父。"},{"id":"x409","type":"judge","ch":"c01","stem":"人工解题的最好方法一定是计算机解题的最好方法。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"有些问题人工直觉解法更优，机器的解法要服从可计算性与效率约束。"},{"id":"m101","type":"judge","ch":"c01","stem":"抽象是指从众多的事物中抽取出共同的、本质性的特征，而非舍弃其本质的特征。","src":"MOOC","options":["正确","错误"],"answer":[0],"why":"抽象就是抽取共同的、本质性的特征，舍弃非本质的细节。"},{"id":"m102","type":"single","ch":"c01","stem":"用计算得到的结果来解释实际问题，并接受实际的检验，这属于哪一种建模？（ ）","src":"MOOC","options":["可视化建模","三维建模","数学建模","数据建模"],"answer":[2],"why":"用计算解释并验证实际问题，属于数学建模的思路。"},{"id":"m103","type":"single","ch":"c01","stem":"计算机系统的工程问题求解过程分为5个必须的步骤，其中第一个步骤应该是（ ）","src":"MOOC","options":["清晰的陈述问题","对于多个简单的数据集抽象的解答问题","设计解决方案并将其转换成计算机程序","描述输入、输出和接口信息"],"answer":[0],"why":"求解过程依次是：清晰陈述问题→描述输入输出与接口→抽象解答→设计并转成程序→测试。"},{"id":"m104","type":"single","ch":"c01","stem":"想在一个高空作业车的控制装置中嵌入自动控制程序，你会从以下几种途径中选择什么方法解决这个问题？（ ）","src":"MOOC","options":["系统建模方法","软件方法","程序方法","软件工程方法"],"answer":[2],"why":"该问题的核心是编写一段嵌入式的控制程序，属于程序方法。"},{"id":"m105","type":"judge","ch":"c01","stem":"建模是对事物的一种无歧义书面描述。","src":"MOOC","options":["正确","错误"],"answer":[0],"why":"建模是对事物的一种无歧义书面描述，是研究系统的重要手段和前提。"},{"id":"m106","type":"judge","ch":"c01","stem":"抽象是求解问题的思维方式：从个别中把握一般，从现象中把握本质。","src":"MOOC","options":["正确","错误"],"answer":[0],"why":"这正是抽象思维的定义。"},{"id":"r31","type":"judge","ch":"c01","stem":"常规天气预报技术已经应用了人工智能技术。","src":"回忆版","options":["正确","错误"],"answer":[1],"why":"常规天气预报依靠数值模式与物理方程求解，不属于人工智能技术。"},{"id":"r35","type":"judge","ch":"c01","stem":"华为公司使用软件设计芯片内部的电路，通过某软件对芯片电路进行了验证和检验，大幅提高了芯片的性能和可靠性，它体现了计算思维。","src":"回忆版","options":["正确","错误"],"answer":[0],"why":"用计算手段（EDA 软件仿真验证）代替实物试错，正是计算思维中的“设计与构造、模拟与验证”。"},{"id":"r42","type":"judge","ch":"c01","stem":"无人售货柜的微信扫码支付技术使用了人工智能技术。","src":"回忆版","options":["正确","错误"],"answer":[1],"why":"扫码支付依赖二维码编码与联网交易，不属于人工智能技术。"},{"id":"d08","type":"single","ch":"c02","stem":"已知十进制运算式 (2024)10 - (32)10，将这两个十进制数转换为十六进制后相减，结果是（ ）","src":"试卷D","options":["(7C8)16","(7A0)16","(7D8)16","(7D0)16"],"answer":[0],"why":"(2024)10=(7E8)16，(32)10=(20)16，相减得 (7C8)16。"},{"id":"d11","type":"single","ch":"c02","stem":"下列哪一项不是计算机采用二进制数制的主要原因（ ）","src":"试卷D","options":["二进制的数字书写比十进制短小","物理实现方便，容易找到具有两种稳定状态的元件","计算机中存储的状态更加稳定可靠","运算控制简单，只需进行“逢二进一”的加法运算"],"answer":[0],"why":"二进制的缺点恰恰是位数多、书写冗长。采用二进制的原因是物理实现简单、可靠性高、运算规则简单。"},{"id":"d18","type":"single","ch":"c02","stem":"假设使用8位二进制表示有符号整数，关于原码和补码的说法中，正确的是（ ）","src":"试卷D","options":["原码和补码都能唯一表示 0，且表示形式相同","十进制数 -5 的原码是 10000101，其补码是 11111010","在补码系统中，-128 无法用 8 位表示","补码表示下，11111111 对应的十进制数是 -1"],"answer":[3],"why":"11111111 取反加一得 00000001，即 -1。A 错：原码的 0 有两种表示；B 错：-5 的补码是 11111011；C 错：8 位补码可表示 -128。"},{"id":"d28","type":"single","ch":"c02","stem":"美国标准信息交换码（ASCII码）是一种目前国际上流行的字符信息编码方案，标准ASCII码采用（ ）位二进制编码来表示字符和控制符号","src":"试卷D","options":["10","7","16","8"],"answer":[1],"why":"标准 ASCII 用 7 位二进制表示 128 个字符；存储时占 1 字节，最高位通常为 0 或用于校验。"},{"id":"d37","type":"judge","ch":"c02","stem":"无损压缩技术在解压后可以完全恢复原始数据，没有任何信息丢失。","src":"试卷D","options":["正确","错误"],"answer":[0],"why":"无损压缩利用统计冗余压缩，解压后可完全还原原始数据。"},{"id":"d40","type":"fill","ch":"c02","stem":"写出十进制数 -100 的 8 位原码和 8 位补码（用两个 8 位二进制数表示，中间用空格分隔）。","src":"试卷D","answerText":"11100100 10011100","why":"100 = 01100100。-100 的原码：符号位取 1 → 11100100；补码：除符号位取反加 1 → 10011100。"},{"id":"d41","type":"fill","ch":"c02","stem":"将二进制数 1101 1010 转换为十六进制数（写成 (…)16 的形式，括号内为十六进制数字）。","src":"试卷D","answerText":"DA","why":"1101=D，1010=A，故为 (DA)16。"},{"id":"d42","type":"fill","ch":"c02","stem":"将八进制数 (76)8 转换为十进制数。","src":"试卷D","answerText":"62","why":"7×8+6=62。"},{"id":"d43","type":"fill","ch":"c02","stem":"写出十进制小数 12.25 的二进制表示。","src":"试卷D","answerText":"1100.01","why":"整数部分 12=1100；小数部分 0.25=0.01（2⁻²），合并为 1100.01。"},{"id":"d44","type":"fill","ch":"c02","stem":"已知一个 8 位补码为 1111 1110，求其对应的十进制真值。","src":"试卷D","answerText":"-2","why":"符号位为 1 表示负数，取反加一得 0000 0010=2，故真值为 -2；也可用权重法 -128+64+32+16+8+4+2=-2。"},{"id":"e01","type":"single","ch":"c02","stem":"运算式 (45)10 + (2A)16 的结果是（ ）","src":"期末真题","options":["(112)8","(88)16","(110101111)2","(87)10"],"answer":[3],"why":"(2A)16=42，45+42=87，即 (87)10。"},{"id":"e02","type":"single","ch":"c02","stem":"计算二进制补码表达式 [10110101]补 + [11001100]补，结果用十进制表示是（ ）","src":"期末真题","options":["-127","-145","127","145"],"answer":[0],"why":"[10110101]补 = -75，[11001100]补 = -52，相加得 -127（补码 10000001）。"},{"id":"e17","type":"single","ch":"c02","stem":"下列关于信息编码和信息论的说法错误的是（ ）","src":"期末真题","options":["在计算机中要将数值、文字、图形、图像、声音等各种数据进行二进制编码才能存放到计算机中进行处理","动态图像由多个静态图像组成","熵是信息论中用于度量信息不确定性的概念，一个系统不确定性越高，信息熵越小","对编码的要求是有效性、可靠性和安全性"],"answer":[2],"why":"不确定性越高，信息熵越大，C 说法错误。"},{"id":"e31","type":"judge","ch":"c02","stem":"一个正数的原码、反码和补码是相同的。","src":"期末真题","options":["正确","错误"],"answer":[0],"why":"正数的符号位为 0，反码和补码都与原码相同。"},{"id":"x201","type":"single","ch":"c02","stem":"将十进制数 215 转换成二进制数是（ ）","src":"乐学","options":["11101010","11010111","11010110","11101011"],"answer":[1],"why":"215 = 128+64+16+4+2+1 = 11010111。"},{"id":"x202","type":"single","ch":"c02","stem":"下列一组数中，最小的数是（ ）","src":"乐学","options":["(11011001)2","(37)8","(3A)16","(36)10"],"answer":[1],"why":"(11011001)2=217，(37)8=31，(3A)16=58，(36)10=36，最小的是 31。"},{"id":"x203","type":"single","ch":"c02","stem":"在微型计算机中，应用最普遍的字符编码是（ ）","src":"乐学","options":["BCD码","ASCII码","补码","汉字编码"],"answer":[1],"why":"ASCII 码是微机中最普遍使用的字符编码。"},{"id":"x204","type":"single","ch":"c02","stem":"在计算机中，1M 字节指的是（ ）","src":"乐学","options":["1024个字节","1024K字节","1024K位","1024位"],"answer":[1],"why":"1MB = 1024KB = 1024×1024 字节。"},{"id":"x205","type":"single","ch":"c02","stem":"在计算机中，数据的最小单位是（ ）","src":"乐学","options":["字","指令","二进制的位","字节"],"answer":[2],"why":"位（bit）是数据的最小单位，字节是最基本的存储单位。"},{"id":"x206","type":"fill","ch":"c02","stem":"将八进制数 143.1 转换成十进制数是（　　）。","src":"乐学","answerText":"99.125","why":"1×64 + 4×8 + 3 + 1/8 = 99.125。"},{"id":"x207","type":"fill","ch":"c02","stem":"将十六进制数 A4.F 转换成十进制数是（　　）。","src":"乐学","answerText":"164.9375","why":"10×16 + 4 + 15/16 = 164.9375。"},{"id":"x208","type":"fill","ch":"c02","stem":"若内存空间地址段为 3001H——7000H，则可以表示（　　）K 字节的存储空间（填数字）。","src":"乐学","answerText":"16","why":"7000H-3001H+1 = 3FFFH = 16383 字节，约 16K 字节。"},{"id":"x209","type":"fill","ch":"c02","stem":"度量信息的不确定性的概念是（　　）。","src":"乐学","answerText":"信息熵","alts":["熵"],"why":"信息熵越大，系统不确定性越高，所含信息量越大。"},{"id":"x210","type":"fill","ch":"c02","stem":"在浮点表示法中，（　　）位数越多，数的表示范围就越大。","src":"乐学","answerText":"阶码","alts":["阶码位数","指数"],"why":"阶码决定数的表示范围，尾数决定精度。"},{"id":"m201","type":"fill","ch":"c02","stem":"已知 2*7=10，则 3*6=？","src":"MOOC","answerText":"14","why":"2×7=14，记作 10 说明是 14 进制；3×6=18=(1×14+4)，即 14。"},{"id":"m202","type":"single","ch":"c02","stem":"下列无符号数据中最大的数是（ ）","src":"MOOC","options":["(1FF)16","(227)8","(1010001)2","(789)10"],"answer":[3],"why":"(1FF)16=511，(227)8=151，(1010001)2=81，最大是 789。"},{"id":"m203","type":"single","ch":"c02","stem":"补码运算的结果是正数时得到的结果是（ ）","src":"MOOC","options":["反码","补码","原码","真值"],"answer":[3],"why":"补码运算结果为正时，其二进制形式对应的就是真值（原码）。"},{"id":"m204","type":"single","ch":"c02","stem":"十进制运算过程中所用数据的基数是什么？（ ）","src":"MOOC","options":["基数为10","基数为2","基数为16","基数为8"],"answer":[0],"why":"十进制逢十进一，基数是 10。"},{"id":"m205","type":"single","ch":"c02","stem":"已知汉字“大”的十六进制编码是1453H，加上2020H就可得到（ ）","src":"MOOC","options":["输入码","机内码","区位码","国标码"],"answer":[3],"why":"区位码+2020H=国标码，国标码再加 8080H 才得到机内码。"},{"id":"m208","type":"judge","ch":"c02","stem":"在浮点表示法中，数据的精度取决于尾数的位数。","src":"MOOC","options":["正确","错误"],"answer":[0],"why":"尾数位数决定精度，阶码位数决定表示范围。"},{"id":"m209","type":"judge","ch":"c02","stem":"6位补码表示的整数范围是 -32~32。","src":"MOOC","options":["正确","错误"],"answer":[1],"why":"6 位补码范围是 -32~31，不含 32。"},{"id":"r05","type":"single","ch":"c02","stem":"下面的不同的编码中，哪个编码对应的数值最大（ ）","src":"回忆版","options":["(BC)16","(272)8","(1011 1101)2","(226)9"],"answer":[2],"why":"(BC)16=188，(272)8=186，(10111101)2=189，(226)9=2×81+2×9+6=186。最大是 189。"},{"id":"r13","type":"single","ch":"c02","stem":"下面哪个表达式能表示出ASCII中的大写字母或数字（ ）","src":"回忆版","options":["小于等于'A'或小于等于'Z'且大于等于'0'或小于等于'9'","大于等于'A'或小于等于'Z'且大于等于'0'且小于等于'9'","小于等于'A'或小于等于'Z'或大于等于'0'或小于等于'9'","大于等于'A'且小于等于'Z'或大于等于'0'且小于等于'9'"],"answer":[3],"why":"大写字母的编码区间是 ['A','Z']，数字是 ['0','9']，两者用“或”连接，区间内用“且”。"},{"id":"r14","type":"single","ch":"c02","stem":"-45的8位补码是（ ）","src":"回忆版","options":["1101 1001","1011 1011","1011 0001","1101 0011"],"answer":[3],"why":"45=00101101，取反得 11010010，加 1 得 11010011。"},{"id":"r19","type":"single","ch":"c02","stem":"二进制浮点数的精度是由下面哪个决定的（ ）","src":"回忆版","options":["尾数的位数","阶的位数","尾数与阶的位数","数符、尾数和阶共同决定"],"answer":[0],"why":"尾数位数决定精度，阶码位数决定表示范围。"},{"id":"r22","type":"single","ch":"c02","stem":"信息熵是用来衡量什么的（ ）","src":"回忆版","options":["信息的准确性","信息的数量","信息的重要性","信息的不确定性"],"answer":[3],"why":"信息熵度量系统的不确定性，熵越大不确定性越高。"},{"id":"r25","type":"single","ch":"c02","stem":"一套汉字点阵字库的总的存储容量与下面哪个因素无关（ ）","src":"回忆版","options":["汉字点阵中的黑色编码数量","点阵的高","点阵的宽","汉字库包含的汉字个数"],"answer":[0],"why":"容量 = 汉字个数 × 点阵列数 × 点阵行数 ÷ 8，与具体字形的黑点数无关。"},{"id":"d09","type":"single","ch":"c03","stem":"冯·诺依曼型计算机的 3 条基本思想包括：存储程序、采用二进制编码以及由（ ）五部分组成计算机系统硬件","src":"试卷D","options":["运算器、存储器、输入设备、输出设备、寄存器","输入设备、输出设备、控制器、存储器、运算器","逻辑门、加法器、运算器、控制器、存储器","CPU、内存、硬盘、总线、寄存器"],"answer":[1],"why":"冯·诺依曼体系结构的五大部件是运算器、控制器、存储器、输入设备、输出设备。"},{"id":"d14","type":"single","ch":"c03","stem":"在计算机的存储体系中，以下哪一存储器的读写速度最快，但容量最小，价格最高。（ ）","src":"试卷D","options":["高速缓存 (Cache)","硬盘 (Disk)","内存 (Memory)","寄存器 (Register)"],"answer":[3],"why":"存储器层次为 寄存器 > 高速缓存 > 内存 > 外存，越靠近 CPU 速度越快、容量越小、价格越高。"},{"id":"d34","type":"judge","ch":"c03","stem":"在冯·诺依曼结构中，计算机的存储器用于存储数据，但指令是存储在控制器中的。","src":"试卷D","options":["正确","错误"],"answer":[1],"why":"冯·诺依曼结构的核心是“存储程序”：指令和数据都存放在同一个存储器中。"},{"id":"d36","type":"judge","ch":"c03","stem":"计算机的总线是连接CPU、内存和I/O设备之间进行数据传输的公共通道。","src":"试卷D","options":["正确","错误"],"answer":[0],"why":"总线是各功能部件之间传送信息的公共通信干线。"},{"id":"e03","type":"single","ch":"c03","stem":"冯诺伊曼型计算机的核心思想是什么？（ ）","src":"期末真题","options":["计算机必须使用专用硬件来处理每个特定任务","计算机通过中央处理单元（CPU）执行程序指令，并使用存储器存储程序和数据","计算机只能够运行一次性编写的硬编码程序","计算机通过外部设备获取所有输入和输出信息"],"answer":[1],"why":"存储程序思想：程序和数据都存于存储器，由 CPU 依次取指执行。"},{"id":"e06","type":"single","ch":"c03","stem":"如果某计算机的字长是16位，这意味着（ ）","src":"期末真题","options":["每次能传送的最大数据量为16字节","计算机能处理的字符串长度不超过16个字符","CPU一次处理的数据位数为16位","内存地址的最大长度为16字节"],"answer":[2],"why":"字长指 CPU 一次能并行处理的二进制位数。"},{"id":"e08","type":"single","ch":"c03","stem":"在计算机系统中，中央处理单元CPU、主机和外部设备之间的关系是如何的？（ ）","src":"期末真题","options":["CPU仅与外部设备直接通信，主机不参与数据传输","主机通过总线连接CPU和外部设备，CPU通过主机与外部设备进行数据交换","外部设备直接控制CPU的运算过程","CPU和外部设备通过软件直接进行交互，不依赖主机"],"answer":[1],"why":"主机通过总线把 CPU、内存与外设连接起来，CPU 与外设的数据交换需经主机（内存/接口）中转。"},{"id":"e10","type":"single","ch":"c03","stem":"在计算机系统中，以下哪种存储器具有最快的访问速度？","src":"期末真题","options":["硬盘","主存","SRAM（静态随机存取存储器）","SSD（固态硬盘）"],"answer":[2],"why":"SRAM 常用来做 Cache，速度最快；主存次之，SSD 和硬盘更慢。"},{"id":"e20","type":"single","ch":"c03","stem":"下列设备中，属于计算机输入设备的是（ ）","src":"期末真题","options":["键盘","显示器","打印机","内存条"],"answer":[0],"why":"键盘是输入设备，显示器和打印机是输出设备。"},{"id":"e21","type":"single","ch":"c03","stem":"在计算机的硬件架构中，哪一项是属于中央处理单元（CPU）的一部分？（ ）","src":"期末真题","options":["高速缓存","显卡","输入设备","显示器"],"answer":[0],"why":"CPU 由运算器、控制器和寄存器/Cache 组成，高速缓存属于 CPU 内部。"},{"id":"e35","type":"judge","ch":"c03","stem":"并行计算是指在多个处理器上同时执行多个任务以提高计算效率，所有的计算任务都能无限制地并行化处理。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"任务之间存在数据依赖与串行部分（Amdahl 定律），不能无限制并行化。"},{"id":"e43","type":"judge","ch":"c03","stem":"在计算机存储体系中，寄存器的存储速度比主存快，并且容量也比主存大。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"寄存器速度最快但容量最小；容量关系是外存 > 主存 > Cache > 寄存器。"},{"id":"e44","type":"judge","ch":"c03","stem":"计算机中的缓存（Cache）位于 CPU 和主存之间，其目的是为了提高 CPU 访问数据的速度，缓存的容量越大，计算机的性能就一定越高。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"增大 Cache 有助于提高命中率，但性能还受命中率、命中时间、主频、访存带宽等影响，不存在“一定越高”。"},{"id":"e45","type":"judge","ch":"c03","stem":"计算机程序的执行过程包括取指令、分析指令和执行指令三个基本步骤，且按此顺序循环进行，直到程序结束。","src":"期末真题","options":["正确","错误"],"answer":[0],"why":"指令周期就是取指、译码（分析）、执行（含访存、写回）的循环。"},{"id":"x108","type":"judge","ch":"c03","stem":"计算机系统可靠性指标可用平均无故障运行时间来描述。","src":"乐学","options":["正确","错误"],"answer":[0],"why":"MTBF（平均无故障时间）是衡量系统可靠性的常用指标。"},{"id":"x301","type":"single","ch":"c03","stem":"反映计算机存储容量的基本单位是（ ）","src":"乐学","options":["字长","二进制位","字节","字"],"answer":[2],"why":"字节（Byte）是存储容量的基本单位。"},{"id":"x302","type":"single","ch":"c03","stem":"计算机的工作过程是（ ）","src":"乐学","options":["执行程序的过程","执行命令的过程","执行指令的过程","完全自动控制过程"],"answer":[2],"why":"计算机的工作过程本质上是逐条取指、译码、执行指令的过程。"},{"id":"x303","type":"single","ch":"c03","stem":"微型机在使用过程中突然断电，则（ ）中的信息将全部丢失。","src":"乐学","options":["ROM","内存","SRAM","磁盘"],"answer":[2],"why":"SRAM 属于易失性存储器，断电后信息全部丢失；ROM、磁盘为非易失性。"},{"id":"x304","type":"single","ch":"c03","stem":"下列关于CPU的相关叙述中正确的是（ ）","src":"乐学","options":["外存储器通过接口和CPU直接交换信息","多核计算机是指计算机有多个CPU","CPU可以保存计算的中间结果","CPU通过总线直接与内存交换信息"],"answer":[3],"why":"CPU 经总线直接访问内存；外存数据须先调入内存；多核是单 CPU 内集成多个核心；中间结果需借助寄存器/内存保存。"},{"id":"x305","type":"single","ch":"c03","stem":"某微型计算机广告中标有“四核i5-3330 4G 1TB GT640 1G独显 DVD Win8 WIFI”，“1G独显”的含义是（ ）","src":"乐学","options":["独立显示器，1G显存","单核CPU，1G内存","独立显卡，1G内存","独立显卡，1G显存"],"answer":[3],"why":"“独显”指独立显卡，1G 指显存容量。"},{"id":"x306","type":"single","ch":"c03","stem":"目前，在台式PC机上最常用的总线是PCI总线，它属于（ ）","src":"乐学","options":["系统总线","片总线","扩展总线","内部总线"],"answer":[2],"why":"PCI 是连接扩展卡（显卡、声卡、网卡）的扩展总线。"},{"id":"x307","type":"fill","ch":"c03","stem":"（　　）是用来临时存放数据的高速独立的存储单元。","src":"乐学","answerText":"寄存器","why":"寄存器位于 CPU 内部，速度最快，用于暂存数据与中间结果。"},{"id":"x308","type":"fill","ch":"c03","stem":"衡量微型计算机的主要技术指标是（　　）、主频、内存容量、可靠性和可用性等五项指标。","src":"乐学","answerText":"字长","why":"字长、主频、内存容量、可靠性、可用性是衡量微机性能的主要指标。"},{"id":"x309","type":"fill","ch":"c03","stem":"如果某存储器芯片共有 20 根地址线的引脚，则该存储器芯片的存储容量为（　　）。","src":"乐学","answerText":"1MB","alts":["1M","1MB字节"],"why":"2²⁰ = 1M 个存储单元，按字节编址即 1MB。"},{"id":"x310","type":"fill","ch":"c03","stem":"计算机中的系统日期和时间信息保存在（　　）存储器中。","src":"乐学","answerText":"CMOS","alts":["CMOS存储器","CMOS芯片"],"why":"CMOS 由电池供电，保存系统日期、时间与硬件配置参数。"},{"id":"x401","type":"single","ch":"c03","stem":"CPU输出数据的速度远远高于打印机的打印速度，为解决这一矛盾，可采用（ ）","src":"乐学","options":["并行技术","虚拟存储器技术","缓冲技术","覆盖技术"],"answer":[2],"why":"速度不匹配用缓冲（buffer）技术来平滑。"},{"id":"r02","type":"single","ch":"c03","stem":"1946年诞生于美国宾夕法尼亚大学的ENIAC属于什么计算机（ ）","src":"回忆版","options":["大规模集成电路计算机","集成电路计算机","晶体管计算机","电子管计算机"],"answer":[3],"why":"ENIAC 使用电子管，属于第一代电子管计算机。"},{"id":"r03","type":"single","ch":"c03","stem":"下列说法正确的是（ ）","src":"回忆版","options":["字长是CPU同一时间内能处理的二进制位数","两个显示器的分辨率由其尺寸决定","CPU可以直接执行和访问主存储器和外存存储器中的程序和数据","RAM存储器具有记忆能力，其中信息断电后仍不会丢失"],"answer":[0],"why":"字长指 CPU 一次能处理的二进制位数。分辨率由像素数决定；CPU 不能直接访问外存；RAM 断电即失。"},{"id":"r09","type":"single","ch":"c03","stem":"巨型计算机通常会采用什么结构来设计（ ）","src":"回忆版","options":["云计算系统","并行向量处理机","多核处理器","集群计算机系统"],"answer":[1],"why":"巨型机以并行向量处理结构实现超大规模科学计算。"},{"id":"r15","type":"single","ch":"c03","stem":"处理器中设计高速缓存原因是因为（ ）","src":"回忆版","options":["为了解决内存不足","程序局部性原理","处理器比内存的速度慢","使指令能并行执行"],"answer":[1],"why":"程序具有时间局部性和空间局部性，把常用数据放进 Cache 可大幅减少访存等待。"},{"id":"r17","type":"single","ch":"c03","stem":"以下哪项不是冯·诺依曼型计算机的三个基本思想（ ）","src":"回忆版","options":["控制器根据存放在存储器中的指令序列(程序)进行工作，即存储程序","计算机由输入设备、输出设备、存储器、运算器、控制器五大模块组成","程序和数据以二进制的形式存放在存储器","系统总线按信号的作用，分为地址总线、数据总线、控制总线"],"answer":[3],"why":"冯·诺依曼三思想是存储程序、二进制表示、五大部件组成；总线分类不属于其中。"},{"id":"r26","type":"single","ch":"c03","stem":"程序计数器（PC）的功能是（ ）","src":"回忆版","options":["提供操作数的地址","提供下一条指令的地址","对已执行的指令计数","存放指令的寄存器"],"answer":[1],"why":"PC 存放的是下一条要执行指令的地址。"},{"id":"r39","type":"judge","ch":"c03","stem":"微型计算机使用了3种总线结构，它们是内部总线、系统总线和外部总线。","src":"回忆版","options":["正确","错误"],"answer":[0],"why":"微机按总线所处层次分为片内（内部）总线、系统总线和外部（通信）总线。"},{"id":"r40","type":"judge","ch":"c03","stem":"第二代数字计算机以采用电子管为特征。","src":"回忆版","options":["正确","错误"],"answer":[1],"why":"第一代用电子管，第二代用晶体管。"},{"id":"d04","type":"single","ch":"c04","stem":"现代操作系统作为计算机系统的核心软件，其主要目标不仅仅是管理资源，还包括（ ）","src":"试卷D","options":["为用户提供友好且统一的接口","提高CPU的时钟频率","直接编译高级语言程序","增加物理内存的容量"],"answer":[0],"why":"操作系统既负责资源管理（CPU、内存、设备等），又为用户和应用程序提供方便统一的接口（系统调用、GUI/CLI）。"},{"id":"d39","type":"judge","ch":"c04","stem":"进程从执行状态可以直接变为阻塞状态。","src":"试卷D","options":["正确","错误"],"answer":[0],"why":"正在执行的进程如果等待某个事件（如 I/O 完成），会主动从执行态转入阻塞态。"},{"id":"e11","type":"single","ch":"c04","stem":"下列关于操作系统的描述中，正确的是（ ）","src":"期末真题","options":["操作系统负责资源管理和用户交互","操作系统主要用来设计硬件","操作系统仅提供命令行界面","操作系统不管理存储设备"],"answer":[0],"why":"操作系统的两大职能是管理软硬件资源、提供用户接口。"},{"id":"e40","type":"judge","ch":"c04","stem":"操作系统的文件管理功能主要是对文件进行简单的存储和读取操作，不涉及文件的安全保护和共享管理。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"文件管理还包括访问控制、权限保护、共享与并发控制。"},{"id":"x402","type":"judge","ch":"c04","stem":"操作系统的所有程序都必须常驻内存。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"操作系统采用虚拟存储、分段分页，只有当前需要的部分在内存中。"},{"id":"x403","type":"judge","ch":"c04","stem":"在具有1G内存的计算机中，用户只能运行小于1G的应用程序。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"借助虚拟存储技术，程序大小可以超过物理内存。"},{"id":"x410","type":"single","ch":"c04","stem":"Internet上的计算机，在通信之前需要（ ）","src":"乐学","options":["使用WWW服务","发送电子邮件","指定一个IP地址","建立主页"],"answer":[2],"why":"接入 Internet 的设备都需要有 IP 地址才能相互通信。"},{"id":"x411","type":"judge","ch":"c04","stem":"路由器是属于数据链路层的互连设备。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"路由器工作在网络层，负责跨网段的路由选择。"},{"id":"x412","type":"single","ch":"c04","stem":"在计算机网络体系结构中，下列说法错误的是（ ）","src":"乐学","options":["采用分层结构的理由是各层功能相对独立，各层因技术进步而做的改动不会影响到其他层，从而保持体系结构的稳定性","网线属于物理层设备","传输层的主要功能是保证信息在网络上的可靠传输","光纤的数据传输速度比网线的传输速度慢"],"answer":[3],"why":"光纤的传输速率和带宽都远高于普通网线，D 说法错误。"},{"id":"x413","type":"single","ch":"c04","stem":"系统调用是由操作系统提供的内部调用，它（ ）","src":"乐学","options":["只能通过用户程序间接使用","与系统的命令一样","是命令接口中的命令使用","直接通过键盘交互方式使用"],"answer":[0],"why":"系统调用是内核提供给用户程序的编程接口，用户程序通过它间接请求系统服务。"},{"id":"x414","type":"single","ch":"c04","stem":"某进程正在“运行态”，当此时程序执行到某“读数据”指令，该进程会处在什么状态？（ ）","src":"乐学","options":["阻塞态","就绪态","运行态","终止态"],"answer":[0],"why":"等待 I/O 完成，进程由运行态转入阻塞（等待）态。"},{"id":"r18","type":"single","ch":"c04","stem":"操作系统管理文件使用的是（ ）逻辑结构。","src":"回忆版","options":["二维表格结构","树型结构","网状结构","动态数组结构"],"answer":[1],"why":"文件系统用树型（目录树）结构组织文件。"},{"id":"r24","type":"single","ch":"c04","stem":"现代计算机操作系统的多任务特性主要是通过什么实现的（ ）","src":"回忆版","options":["多核处理器","虚拟内存机制","分布式处理机制","时间片分时机制"],"answer":[3],"why":"分时系统把 CPU 时间切成时间片轮转给各进程，形成“同时运行”的效果。"},{"id":"r33","type":"judge","ch":"c04","stem":"开发人员要通过操作系统接口才能访问输入输出设备。","src":"回忆版","options":["正确","错误"],"answer":[0],"why":"用户程序不能直接操作 I/O 硬件，必须通过系统调用（操作系统接口）请求服务。"},{"id":"r36","type":"judge","ch":"c04","stem":"正在等待用户输入的进程状态为执行状态。","src":"回忆版","options":["正确","错误"],"answer":[1],"why":"等待外部事件（如键盘输入）的进程处于阻塞（等待）态。"},{"id":"d10","type":"single","ch":"c05","stem":"算法的时间复杂度是对算法效率的度量，它主要关注（ ）","src":"试卷D","options":["计算所需的步数或指令条数","计算所需的存储空间大小","问题是否能在图灵机上得到正确结果","问题是否是难解问题"],"answer":[0],"why":"时间复杂度以基本操作执行次数（步数）随输入规模的增长来衡量时间成本；空间复杂度才关注存储。"},{"id":"d29","type":"single","ch":"c05","stem":"关于算法的“确定性”特征，以下描述正确的是（ ）","src":"试卷D","options":["算法在执行过程中可以随机选择下一步操作","算法必须产生至少一个输出","算法的每一步骤必须有明确的定义，不能有歧义","算法必须在有限步骤内结束"],"answer":[2],"why":"确定性指每一步指令含义确切、无二义性；D 是“有穷性”，B 是“输出”特征。"},{"id":"e18","type":"single","ch":"c05","stem":"以下关于面向过程编程和面向对象编程的描述，哪个选项是正确的？（ ）","src":"期末真题","options":["面向过程编程侧重于数据和函数的分离，而面向对象编程将数据和操作封装为对象","面向对象编程比面向过程编程更加依赖硬件资源","面向过程编程强调继承和多态性，而面向对象编程侧重于函数的执行顺序","面向过程编程和面向对象编程的本质没有区别，都是基于函数的调用和返回"],"answer":[0],"why":"面向过程以过程（函数）为中心；面向对象把数据与操作封装为对象，并有封装、继承、多态。"},{"id":"e19","type":"single","ch":"c05","stem":"以下关于递归算法的描述，错误的是（ ）","src":"期末真题","options":["递归算法可以调用自身","递归算法需设定终止条件","冒泡排序是典型递归算法","快速排序通常采用递归实现"],"answer":[2],"why":"冒泡排序是典型的迭代（循环）算法，并非递归。"},{"id":"x404","type":"single","ch":"c05","stem":"程序设计一般包含以下四个步骤，其中首先应该完成的是（ ）","src":"乐学","options":["建立数学模型","设计数据结构和算法","编写程序","调试运行程序"],"answer":[0],"why":"先抽象建模，再设计算法与数据结构，然后编码、调试。"},{"id":"x405","type":"single","ch":"c05","stem":"现代程序设计目标主要是（ ）","src":"乐学","options":["追求程序运行速度快","追求程序行数少","既追求运行速度，又追求节省存储空间","追求结构清晰、可读性强、易于分工合作编写和调试"],"answer":[3],"why":"现代软件强调可读性、可维护性与协作效率。"},{"id":"x406","type":"single","ch":"c05","stem":"以下说法正确的是（ ）","src":"乐学","options":["算法+数据结构=程序","数据结构就是程序","算法=数据结构+程序","算法就是程序"],"answer":[0],"why":"经典公式：程序 = 算法 + 数据结构。"},{"id":"x407","type":"single","ch":"c05","stem":"理论上已经证明，有了三种基本控制结构，就可以编写任何复杂的计算机程序。这三种结构是（ ）","src":"乐学","options":["转子（程序），返回，处理","顺序，选择，循环","输入，输出，处理","I/O，转移，循环"],"answer":[1],"why":"顺序、选择、循环三种基本控制结构可表达任意算法。"},{"id":"x408","type":"judge","ch":"c05","stem":"程序是指令的集合，计算机语言是编写程序的工具。","src":"乐学","options":["正确","错误"],"answer":[0],"why":"程序由指令（语句）构成，程序设计语言是编写程序的工具。"},{"id":"x415","type":"single","ch":"c05","stem":"冒泡排序法的算法复杂度是（ ）","src":"乐学","options":["不确定，取决于N","N的平方","N","2的N次方"],"answer":[1],"why":"冒泡排序平均与最坏时间复杂度均为 O(N²)。"},{"id":"r11","type":"single","ch":"c05","stem":"编译器的主要功能是（ ）","src":"回忆版","options":["将源程序重新组合","将低级语言翻译成高级语言","将一种高级语言翻译成另一种高级语言","将源程序翻译成指令"],"answer":[3],"why":"编译程序把高级语言源程序翻译成目标程序（机器指令）。"},{"id":"r27","type":"single","ch":"c05","stem":"以下说法正确的是（ ）","src":"回忆版","options":["冒泡的时间复杂度最坏情况下要大于选择排序和插入排序","程序=数据结构+算法","可靠性是算法的基本特性之一","算法就是程序"],"answer":[1],"why":"三者最坏都是 O(n²)，A 错；算法特性是有穷性、确定性、可行性、输入、输出，可靠性不是，C 错；算法不是程序，D 错。"},{"id":"r32","type":"judge","ch":"c05","stem":"面向对象的封装概念是指把相关联的对象进行绑定成为一个整体。","src":"回忆版","options":["正确","错误"],"answer":[1],"why":"封装是把数据和操作数据的方法捆绑在一起并隐藏内部实现细节，而不是把多个对象绑定。"},{"id":"d17","type":"single","ch":"c06","stem":"在 A* 搜索算法中，启发函数 h(n) 的作用是（ ）","src":"试卷D","options":["估计从节点n到终点的剩余代价","记录已经访问过的节点","计算从起点到节点n的实际代价","估计起点到终点的总距离"],"answer":[0],"why":"A* 的估价函数 f(n)=g(n)+h(n)：g 是起点到 n 的实际代价，h 是 n 到终点的估计代价。"},{"id":"d22","type":"single","ch":"c06","stem":"在不确定性推理中，用于处理事物自身所具有的模糊性引起的不确定性，例如使用“IF…THEN”规则描述控制逻辑，这种方法是（ ）","src":"试卷D","options":["证据理论","确定性推理","可信度方法 (C-F模型)","模糊推理"],"answer":[3],"why":"模糊推理基于模糊逻辑，处理概念外延不清晰（模糊性）的问题，常用 IF…THEN 形式的模糊规则。"},{"id":"d27","type":"single","ch":"c06","stem":"知识表示是将人类知识符号化或模型化，转换为机器内部的一种数据结构。以下哪项是常用的知识表示方法（ ）","src":"试卷D","options":["深度优先搜索","循环神经网络","梯度下降","一阶谓词逻辑表示法"],"answer":[3],"why":"知识表示方法包括逻辑表示法（如一阶谓词逻辑）、产生式规则、语义网络、框架等；A 是搜索算法，B 是神经网络，C 是优化算法。"},{"id":"d33","type":"judge","ch":"c06","stem":"一阶谓词逻辑表示法是一种典型的知识表示方法。","src":"试卷D","options":["正确","错误"],"answer":[0],"why":"一阶谓词逻辑是人工智能中经典的知识表示方法，表达能力强。"},{"id":"d35","type":"judge","ch":"c06","stem":"AlphaGo系统是机器博弈系统的一个典型代表。","src":"试卷D","options":["正确","错误"],"answer":[0],"why":"AlphaGo 是 DeepMind 开发的围棋程序，是机器博弈领域的里程碑。"},{"id":"e07","type":"single","ch":"c06","stem":"在一阶谓词逻辑中，哪个选项正确描述了谓词的作用？（ ）","src":"期末真题","options":["谓词表示对象之间的关系或属性，并可以对对象进行量化","谓词只能用来表示常量和变量的关系","谓词是表示命题逻辑中的基本逻辑运算符","谓词无法与量词一起使用"],"answer":[0],"why":"谓词刻画对象的属性或对象间的关系，并可搭配量词使用。"},{"id":"e12","type":"single","ch":"c06","stem":"在启发式搜索算法中，以下哪种评价函数用于平衡路径代价和目标的评估距离，从而决定搜索的优先级？（ ）","src":"期末真题","options":["启发式函数（h(n)）","路径成本函数（g(n)）","总成本函数（f(n)）","扩展成本函数（e(n)）"],"answer":[2],"why":"f(n)=g(n)+h(n)，g 是已付出的路径代价，h 是到目标的估计距离。"},{"id":"e29","type":"single","ch":"c06","stem":"以下哪种算法属于启发式搜索算法？（ ）","src":"期末真题","options":["A* 算法","K-近邻算法","决策树算法","支持向量机算法"],"answer":[0],"why":"A* 利用启发函数 h(n) 引导搜索方向，是典型的启发式搜索。"},{"id":"e41","type":"judge","ch":"c06","stem":"人工智能中的“博弈”通常专指博弈论专家们称为有完整信息的、确定性的、轮流行动的、两个游戏者的零和游戏。","src":"期末真题","options":["正确","错误"],"answer":[0],"why":"这是经典教材对“博弈”的定义（如下棋一类的零和博弈）。"},{"id":"x501","type":"judge","ch":"c06","stem":"深度优先搜索（DFS）在所有问题中都能找到最优解。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"DFS 只保证找到解（在有限状态空间中），不保证最优；BFS 才保证最短步数。"},{"id":"x502","type":"single","ch":"c06","stem":"广度优先搜索（BFS）通常适用于哪些问题？（ ）","src":"乐学","options":["图中任意节点查找路径的最优解","动态变化的图搜索","优先访问权值较大的节点","查找解决问题的最短路径"],"answer":[3],"why":"BFS 按层次扩展，能找到边数最少的最短路径。"},{"id":"x503","type":"judge","ch":"c06","stem":"在启发式搜索中，A*算法总能找到最优解，只要启发函数是可接受的。","src":"乐学","options":["正确","错误"],"answer":[0],"why":"启发函数可采纳（h 不高估真实代价）时，A* 能保证最优解。"},{"id":"x504","type":"single","ch":"c06","stem":"以下哪种搜索策略首先会探索最靠近初始节点的所有节点？（ ）","src":"乐学","options":["广度优先搜索（BFS）","启发式搜索","深度优先搜索（DFS）","贪婪搜索"],"answer":[0],"why":"BFS 先扩展所有深度为 1 的节点，再扩展深度 2 的节点。"},{"id":"x505","type":"single","ch":"c06","stem":"假设启发式函数 h(n)=0 对于所有节点 n，A*算法等价于以下哪种搜索算法？（ ）","src":"乐学","options":["深度优先搜索（DFS）","贪婪搜索","迭代加深搜索","广度优先搜索（BFS）"],"answer":[3],"why":"h=0 时 f=g，A* 退化为按代价一致扩展，边权相同即等价于 BFS。"},{"id":"x506","type":"judge","ch":"c06","stem":"在一阶谓词逻辑中，谓词可以只接受常量作为参数。","src":"乐学","options":["正确","错误"],"answer":[0],"why":"谓词的参数可以是常量、变量或函数，只接受常量是允许的特例。"},{"id":"x507","type":"single","ch":"c06","stem":"在一阶谓词逻辑中，公式 ∀x(P(x) ⟹ Q(x)) 表示什么？（ ）","src":"乐学","options":["对于所有 x，P(x)和 Q(x)必须同时为真","对于所有 x，如果 P(x)为真，则 Q(x)也为真","如果 P(x)为真，则 Q(x)总是为真，不管 x 是什么","存在一个 x 使得 P(x)为真时 Q(x)也为真"],"answer":[1],"why":"∀x(P→Q) 表示对任意对象，P 成立时 Q 必然成立。"},{"id":"x508","type":"judge","ch":"c06","stem":"“存在量词”表示公式中的某个变量至少有一个值使得该公式为真。","src":"乐学","options":["正确","错误"],"answer":[0],"why":"∃x P(x) 意为至少存在一个个体使命题 P 为真。"},{"id":"x509","type":"single","ch":"c06","stem":"以下哪种推理方式在一阶谓词逻辑中用于从 ∀x(P(x) ⟹ Q(x)) 和 P(a) 推导出 Q(a)？（ ）","src":"乐学","options":["归结法","归纳推理","演绎推理","否定引理"],"answer":[2],"why":"由一般规则推出个别结论属于演绎推理（此处是假言推理）。"},{"id":"x510","type":"single","ch":"c06","stem":"在一阶谓词逻辑中，下面哪个是合法的量词嵌套？（ ）","src":"乐学","options":["∀x ∃y P(x,y)","∃x ∀y (P(x)∧Q(y))","以上皆是","∀x ∀y (P(x) ⟹ Q(y))"],"answer":[2],"why":"三种写法语法上都合法，量词嵌套是允许的。"},{"id":"r07","type":"single","ch":"c06","stem":"以下说法正确的是（ ）","src":"回忆版","options":["搜索的目标状态是确定的","深度搜索的解是最优解","搜索问题的状态空间是唯一的","搜索的算符可以理解为一种操作"],"answer":[3],"why":"算符对状态进行操作产生新状态；DFS 不保证最优，目标状态与状态空间描述都不唯一。"},{"id":"r08","type":"single","ch":"c06","stem":"衡量一个搜索算法好坏的标准是（ ）","src":"回忆版","options":["占用空间小","代码短","运行速度快","时间复杂度低"],"answer":[3],"why":"评价搜索算法主要看完备性、最优性、时间复杂度和空间复杂度，其中时间复杂度是最核心的效率指标。"},{"id":"r10","type":"single","ch":"c06","stem":"开发专家系统需要五种成员间的良好合作，不包括（ ）","src":"回忆版","options":["项目经理","数据分析师","知识工程师","领域专家"],"answer":[1],"why":"专家系统开发团队通常包括领域专家、知识工程师、程序员、项目管理者与用户，没有“数据分析师”这一固定角色。"},{"id":"d05","type":"single","ch":"c07","stem":"在K-NN（K近邻）分类算法中，输出结果是通过（ ）方式确定的","src":"试卷D","options":["对所有特征进行归一化处理","计算所有邻居的平均值","计算模型损失函数的梯度","通过投票或平均（取决于任务类型）来确定"],"answer":[3],"why":"分类任务用 K 个近邻的“多数投票”，回归任务用 K 个近邻的“平均值”。"},{"id":"d06","type":"single","ch":"c07","stem":"K-means聚类算法在迭代过程中，其核心优化目标是最小化（ ）","src":"试卷D","options":["簇的数量","簇内数据点到质心的距离平方和","簇间距离","离群点的数量"],"answer":[1],"why":"K-means 最小化簇内误差平方和（SSE），即所有点到所属簇质心距离的平方和。"},{"id":"d13","type":"single","ch":"c07","stem":"关于机器学习算法的评价与参数优化，下列可能导致欠拟合（Underfitting）的做法是（ ）","src":"试卷D","options":["使用过于复杂的模型，如10次多项式模型","训练数据集过多，导致模型无法收敛","模型过于简单，不能捕捉数据中的基本关系","增加模型的特征数量"],"answer":[2],"why":"欠拟合指模型在训练集上误差就很大，常见原因是模型过于简单或特征不足；A、D 更可能导致过拟合。"},{"id":"d15","type":"single","ch":"c07","stem":"在机器学习训练过程中，如果模型在训练集上表现很好，但在测试集上表现很差，这种现象通常被称为（ ），可以通过增加正则化项来缓解","src":"试卷D","options":["欠拟合 (Underfitting)","局部最优","过拟合 (Overfitting)","梯度消失"],"answer":[2],"why":"过拟合即训练表现好、泛化能力差，常用正则化、早停、增加数据等方法缓解。"},{"id":"d25","type":"single","ch":"c07","stem":"在强化学习中，智能体（Agent）通过与环境交互来学习策略，其学习的直接反馈信号是（ ）","src":"试卷D","options":["奖励（Reward）","梯度（Gradient）","标签（Label）","损失函数值（Loss）"],"answer":[0],"why":"强化学习根据环境反馈的奖励信号调整策略，以最大化累积奖励。"},{"id":"d38","type":"judge","ch":"c07","stem":"强化学习不属于监督学习。","src":"试卷D","options":["正确","错误"],"answer":[0],"why":"机器学习分为监督、无监督和强化学习；强化学习靠与环境交互获得奖励，不需要带标签样本。"},{"id":"e16","type":"single","ch":"c07","stem":"在K-means算法中，以下哪一项操作是每次迭代后执行的？（ ）","src":"期末真题","options":["计算每个数据点与所有中心点的距离，并分配数据点到最近的中心点","更新每个数据点的标签","选择新的初始聚类中心","重新计算每个聚类的质心（中心点）"],"answer":[3],"why":"K-means 每轮先按距离分配样本，再重新计算各簇质心。"},{"id":"e23","type":"single","ch":"c07","stem":"在机器学习中，“过拟合”的现象是指（ ）","src":"期末真题","options":["模型没有学习到数据中的模式","模型过于简单，不能捕捉数据的复杂性","模型对训练数据的噪声和细节过于敏感，导致泛化能力差","模型完全符合数据，但对新数据表现更好"],"answer":[2],"why":"过拟合是过度拟合训练数据的细节与噪声，导致泛化能力下降。"},{"id":"e25","type":"single","ch":"c07","stem":"在机器学习的监督学习任务中，最重要的组成部分是（ ）","src":"期末真题","options":["聚类算法","训练数据和标签","评估指标","模型的可解释性"],"answer":[1],"why":"监督学习依赖带标签的训练数据，数据与标签是其核心。"},{"id":"e26","type":"single","ch":"c07","stem":"以下关于强化学习的说法正确的是（ ）","src":"期末真题","options":["强化学习模型不依赖于任何数据预处理","强化学习适用于优化长期回报的决策过程","强化学习没有探索与利用的权衡","强化学习只能用于静态环境"],"answer":[1],"why":"强化学习通过与环境交互最大化累积（长期）回报，需要权衡探索与利用。"},{"id":"e32","type":"judge","ch":"c07","stem":"强化学习是无监督学习。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"强化学习是与监督、无监督并列的第三类范式，依靠奖励信号学习，不属于无监督学习。"},{"id":"e37","type":"judge","ch":"c07","stem":"人工智能中的强化学习算法，智能体的行动只取决于当前环境状态，与过往经验毫无关联。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"强化学习通过累积经验（价值函数/策略）来决策，与历史经验密切相关。"},{"id":"x601","type":"single","ch":"c07","stem":"在机器学习中，监督学习与无监督学习的主要区别是（ ）","src":"乐学","options":["监督学习使用带有标签的数据进行训练，而无监督学习使用无标签的数据","监督学习比无监督学习更准确","监督学习需要大量的计算资源，而无监督学习不需要","无监督学习需要人类监督模型的训练过程"],"answer":[0],"why":"区别在于训练数据有无标签。"},{"id":"x602","type":"single","ch":"c07","stem":"以下哪一个任务通常使用监督学习来解决（ ）","src":"乐学","options":["特征提取：从原始数据中提取有意义的特征","图像分类：通过标记的图像数据训练模型，以识别和分类新图像中的对象","数据降维：将高维数据转换为低维数据，以简化数据集","在市场营销中，通过分析未标记的客户数据，将客户分成不同的群体"],"answer":[1],"why":"图像分类有明确标签，是典型监督学习任务。"},{"id":"x603","type":"single","ch":"c07","stem":"机器学习模型过拟合的含义是（ ）","src":"乐学","options":["模型的训练时间过长","模型在训练数据上表现很好，但在测试数据上表现不佳","模型在所有数据集上的表现都非常差","模型无法学到任何特征"],"answer":[1],"why":"过拟合即泛化能力差：训练集表现好、测试集表现差。"},{"id":"x604","type":"single","ch":"c07","stem":"线性回归和多项式回归的主要区别是（ ）","src":"乐学","options":["多项式回归需要更多的训练数据","线性回归只能处理一个输入变量，而多项式回归可以处理多个","线性回归用于分类任务，而多项式回归用于回归任务","多项式回归能够拟合非线性关系，而线性回归只能拟合线性关系"],"answer":[3],"why":"多项式回归可拟合曲线（非线性）关系，线性回归只能拟合直线。"},{"id":"x605","type":"single","ch":"c07","stem":"在K最近邻算法中，距离度量方法的选择对算法性能有何影响？（ ）","src":"乐学","options":["没有影响，因为KNN算法只关注邻居的数量","有影响，不同的距离度量方法可能导致不同的分类结果","没有影响，因为KNN算法自动选择最佳的距离度量方法","有影响，但只对回归任务有影响"],"answer":[1],"why":"欧氏距离、曼哈顿距离等会改变“近邻”的判定，从而影响结果。"},{"id":"x606","type":"single","ch":"c07","stem":"在主成分分析（PCA）中，主要目的是（ ）","src":"乐学","options":["增加数据的维度以提高模型复杂度","寻找数据中的噪声并去除","对数据进行分类","降低数据的维度，同时保留尽可能多的信息"],"answer":[3],"why":"PCA 通过正交变换把数据投影到方差最大的低维子空间，实现降维并尽量保留信息。"},{"id":"x607","type":"single","ch":"c07","stem":"在无监督学习中，K-means 聚类算法的目标是（ ）","src":"乐学","options":["将数据点分成K个簇，使得簇内的数据点彼此更相似","对数据进行分类预测","寻找数据点之间的分类边界","找到数据的最优线性回归模型"],"answer":[0],"why":"K-means 使簇内相似度高、簇间差异大。"},{"id":"r01","type":"single","ch":"c07","stem":"下列关于欠拟合、过拟合、良好拟合的说法错误的是（ ）","src":"回忆版","options":["在多项式回归中，随着多项式阶数的降低，容易发生过拟合","良好拟合意味着模型能够捕捉数据中的主要趋势，能反映数据中的模式和关系","欠拟合发生在模型过于简单，无法捕捉数据中的基本关系时","过拟合发生在模型过于复杂，它不仅学习了数据的潜在关系，还学习了数据中的噪声和异常值"],"answer":[0],"why":"多项式阶数降低会使模型更简单，容易欠拟合；阶数升高才容易过拟合。"},{"id":"r16","type":"single","ch":"c07","stem":"以下哪个问题不属于回归问题（ ）","src":"回忆版","options":["给定某动物的照片，预测动物的类别","给定当地房子的面积，来预测房子的价格","给定某学生的学习时间，预测他的考试成绩","给定某天的温度，预测下一天的用电量"],"answer":[0],"why":"预测动物类别是分类问题，其余输出都是连续值，属于回归。"},{"id":"r21","type":"single","ch":"c07","stem":"以下关于机器学习的说法错误的是（ ）","src":"回忆版","options":["对于某类任务T和性能度量P，如果一个计算机程序在T上以P衡量的性能随经验E而自我完善，那么我们称计算机程序从E中学习","回归和分类都是典型的监督学习任务","强化学习因为不需要用到数据的标签，所以是无监督学习的一种","监督学习的主要特点是需要数据的标签"],"answer":[2],"why":"强化学习与无监督学习并列，不能因为“无标签”就归为无监督学习。"},{"id":"r38","type":"judge","ch":"c07","stem":"回归分析只能解决一个自变量和因变量之间的关系。","src":"回忆版","options":["正确","错误"],"answer":[1],"why":"多元回归可以处理多个自变量与因变量之间的关系。"},{"id":"d01","type":"single","ch":"c08","stem":"在Transformer模型中，自注意力机制的核心计算包括哪三种向量之间的操作（ ）","src":"试卷D","options":["输入（X）、权重（W）、偏置（b）","编码器（E）、解码器（D）、注意力（A）","卷积核（C）、步幅（S）、填充（P）","查询向量（Q）、键向量（K）、值向量（V）"],"answer":[3],"why":"自注意力机制通过计算查询向量（Q）、键向量（K）和值向量（V）之间的相互关系捕捉序列内部的依赖：先用 Q 和 K 算出注意力权重，再作用于 V 得到输出。"},{"id":"d03","type":"single","ch":"c08","stem":"关于深度学习，下列说法中正确的是（ ）","src":"试卷D","options":["深度学习模型不依赖大量标注数据","所有深度学习模型都属于强化学习范畴，主要用于智能体决策问题","深度学习核心思想是通过多层非线性变换自动从原始数据中学习层次化的特征表示","深度学习是指使用至少100层神经网络的机器学习方法"],"answer":[2],"why":"深度学习的核心是利用多层神经网络自动学习从低级到高级的特征表示。A 错，通常需要大量数据；B 错，还有监督、无监督等范式；D 错，层数没有 100 层的硬性定义。"},{"id":"d12","type":"single","ch":"c08","stem":"在卷积神经网络（CNN）中，主要负责从图像中自动提取特征（如边缘、线条、纹理等）的核心网络层是（ ）","src":"试卷D","options":["池化层 (Pooling Layer)","卷积层 (Convolutional Layer)","全连接层 (Fully Connected Layer)","输出层 (Output Layer)"],"answer":[1],"why":"卷积层通过卷积核在输入上滑动做卷积运算，提取局部特征；池化层负责下采样。"},{"id":"d19","type":"single","ch":"c08","stem":"人工神经网络的学习目标是不断最小化（ ）","src":"试卷D","options":["损失函数值","梯度值","权重和偏置","激活函数值"],"answer":[0],"why":"训练就是通过梯度下降等优化算法调整参数，使损失函数最小。"},{"id":"d31","type":"judge","ch":"c08","stem":"在深度残差网络（ResNet）中，引入“跳跃连接（Skip Connection）”主要是为了解决深层网络训练中的梯度消失和退化问题。","src":"试卷D","options":["正确","错误"],"answer":[0],"why":"跳跃连接让梯度直接流向较早的层，缓解梯度消失，并解决网络加深后性能下降的退化问题。"},{"id":"d32","type":"judge","ch":"c08","stem":"在CNN架构中，池化层通常用于减少图像的尺寸，同时保留重要的特征。","src":"试卷D","options":["正确","错误"],"answer":[0],"why":"池化通过下采样减小特征图空间尺寸、降低计算量，并具有一定平移不变性。"},{"id":"d45","type":"fill","ch":"c08","stem":"100×100 的 RGB 图像，第一层用 3×3 卷积核共 32 个、步长 1、填充 0。该层输出的特征图通道数是多少？（填数字）","src":"试卷D","answerText":"32","why":"通道数等于卷积核个数，即 32。"},{"id":"d46","type":"fill","ch":"c08","stem":"承接上题：100×100 输入、3×3 卷积核、步长 1、填充 0，输出特征图的尺寸是（格式：N×N，用字母 x 表示乘号，如 98x98）。","src":"试卷D","answerText":"98x98","why":"O=(I-K+2P)/S+1=(100-3+0)/1+1=98。"},{"id":"d47","type":"fill","ch":"c08","stem":"卷积层之后常用的激活函数：用于缓解梯度消失、加速收敛，隐藏层最常用的是（写英文缩写即可）。","src":"试卷D","answerText":"ReLU","why":"ReLU 计算简单，能有效缓解梯度消失，是隐藏层最常用的激活函数。"},{"id":"d48","type":"fill","ch":"c08","stem":"如果要输出每个字符类别的概率值（所有概率之和为 1），最后的输出层应使用什么激活函数？（写英文名）","src":"试卷D","answerText":"Softmax","why":"Softmax 把输出归一化为概率分布，常用于多分类输出层。"},{"id":"d49","type":"fill","ch":"c08","stem":"98×98 的特征图经 2×2、步长 2 的最大池化后，输出特征图尺寸是（格式：N×N，用字母 x 表示乘号）。","src":"试卷D","answerText":"49x49","why":"(98-2)/2+1=49，也可简单理解为尺寸减半。"},{"id":"d50","type":"fill","ch":"c08","stem":"识别车牌字符（10 个数字 + 26 个大写字母），全连接输出层应有多少个神经元？","src":"试卷D","answerText":"36","why":"类别总数 10+26=36，输出层节点数应与类别数一致。"},{"id":"e13","type":"single","ch":"c08","stem":"以下哪种技术适合于时间序列数据分析？（ ）","src":"期末真题","options":["卷积神经网络（CNN）","支持向量机（SVM）","长短期记忆网络（LSTM）","K最近邻（KNN）"],"answer":[2],"why":"LSTM 是循环神经网络的改进，擅长建模序列中的长期依赖，适合时间序列。"},{"id":"e15","type":"single","ch":"c08","stem":"卷积神经网络的主要优势是（ ）","src":"期末真题","options":["能够训练任意规模的数据集","可以自动提取空间特征","不需要大规模数据支持","适合处理时间序列数据"],"answer":[1],"why":"卷积层通过局部感受野和参数共享自动提取空间特征。"},{"id":"e24","type":"single","ch":"c08","stem":"卷积神经网络（CNN）中的“卷积层”的主要作用是（ ）","src":"期末真题","options":["提取图像的高层特征","对图像进行降维处理","对图像进行特征图的计算，捕捉局部特征","将图像转换为灰度图像"],"answer":[2],"why":"卷积层用卷积核滑动计算特征图，捕捉边缘、纹理等局部特征。"},{"id":"e36","type":"judge","ch":"c08","stem":"深度学习模型中的参数就是神经元的重要性权重。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"参数既包括权重也包括偏置，还有批量归一化等参数，并非只有权重。"},{"id":"e39","type":"judge","ch":"c08","stem":"利用神经网络处理图像分类任务时，总是使用均方误差损失函数。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"分类任务通常用交叉熵损失，均方误差多用于回归。"},{"id":"x608","type":"single","ch":"c08","stem":"人工神经元的基本组成部分不包括以下哪一项？（ ）","src":"乐学","options":["输入信号","权重","递归层","激活函数"],"answer":[2],"why":"神经元由输入、权重、偏置、加权求和与激活函数组成，没有“递归层”。"},{"id":"x609","type":"single","ch":"c08","stem":"在人工神经网络中，激活函数的主要作用是（ ）","src":"乐学","options":["它决定了网络的深度，直接影响模型的复杂度和性能","它将神经元的输入线性组合转化为非线性输出，从而使模型能够学习和表示复杂的非线性关系","它为模型提供归一化功能，以便输入数据的范围一致","它负责计算神经元输入与输出的误差，并更新模型的权重"],"answer":[1],"why":"激活函数引入非线性，使网络能拟合复杂函数。"},{"id":"x610","type":"single","ch":"c08","stem":"卷积神经网络（CNN）通过卷积操作提取特征。卷积层与传统的全连接层相比，具有哪些优势（ ）","src":"乐学","options":["卷积层通过全局连接所有神经元，确保模型能够处理任意尺寸的输入数据","卷积层只能用于图像数据处理，无法应用于其他类型的数据","卷积层通过局部感受野提取输入数据的局部特征，保留空间结构信息，并且参数共享减少了模型的参数量，提升了计算效率","卷积层用于减少数据维度并直接生成分类结果，因此无需全连接层"],"answer":[2],"why":"局部感受野 + 参数共享是 CNN 的两大优势。"},{"id":"x611","type":"single","ch":"c08","stem":"在循环神经网络（RNN）中，隐藏状态（hidden state）在序列数据处理中起到的作用是（ ）","src":"乐学","options":["隐藏状态用于存储网络所有层的输出，帮助降低网络复杂度","隐藏状态主要用于控制训练时的学习率","隐藏状态保存了网络在时间序列中的上下文信息，将前一个时刻的输出与当前输入结合，用于处理序列中时间步之间的依赖性","隐藏状态用于对输入数据进行归一化处理，确保数据分布一致"],"answer":[2],"why":"隐藏状态充当“记忆”，把历史信息传递到当前时间步。"},{"id":"x612","type":"single","ch":"c08","stem":"在卷积神经网络中，卷积核（滤波器）是如何工作的，它对输入特征的提取有何作用？（ ）","src":"乐学","options":["卷积核是一组权重矩阵，通过在输入图像上滑动并进行卷积操作，从中提取局部特征如边缘、纹理等，生成特征图","卷积核只用于对全连接层输出进行处理，不参与特征提取","卷积核用于平滑输入数据，减少噪声的干扰","卷积核通过增加输入图像的分辨率，确保网络能够捕捉更多细节"],"answer":[0],"why":"卷积核是一组可学习权重，滑动做加权求和得到特征图。"},{"id":"r20","type":"single","ch":"c08","stem":"下列关于人工神经网络的说法正确的是（ ）","src":"回忆版","options":["CNN中，固定的卷积核能完成一种特定特征的提取","单层感知机能解决“异或问题”","因为单层感知机的能力很强，所以不需要多层感知机","用来解决手写数字识别的神经网络是一个典型的RNN"],"answer":[0],"why":"固定卷积核相当于一个特定特征检测器；单层感知机不能解异或，需多层；手写数字识别常用 CNN/MLP 而非 RNN。"},{"id":"r23","type":"single","ch":"c08","stem":"下列关于人工神经网络的说法正确的是（ ）","src":"回忆版","options":["用人工神经网络解决分类问题时，一般不用交叉熵损失函数","人工神经网络的优化旨在产生最大的损失值","ReLU不是一种非线性的激活函数","人工神经网络一般利用梯度下降法进行优化"],"answer":[3],"why":"神经网络普遍用梯度下降（及其变体）优化损失；分类任务常用交叉熵；ReLU 是非线性激活。"},{"id":"r34","type":"judge","ch":"c08","stem":"自动驾驶深度估计利用视差原理来计算物体的距离。","src":"回忆版","options":["正确","错误"],"answer":[0],"why":"双目/多目视觉通过左右视图的视差计算深度，是自动驾驶常用的测距原理。"},{"id":"r37","type":"judge","ch":"c08","stem":"相比于RNN，LSTM引入了额外的记忆参数，同时引入了遗忘门、输入门和输出门三个结构。","src":"回忆版","options":["正确","错误"],"answer":[0],"why":"LSTM 用细胞状态与三个门控结构来缓解长程依赖中的梯度消失。"},{"id":"r43","type":"judge","ch":"c08","stem":"卷积层中填充的目的是防止随着每次卷积运算操作，图像信息会不断因卷积而被缩小。","src":"回忆版","options":["正确","错误"],"answer":[0],"why":"补零填充（padding）可保持特征图尺寸，避免边界信息随卷积不断收缩丢失。"},{"id":"d26","type":"single","ch":"c09","stem":"下列哪种大模型的涌现能力是指模型通过在测试阶段观察指令和演示示例，进行类比来完成任务，而无需额外训练。（ ）","src":"试卷D","options":["逐步推理（CoT）能力","监督学习能力","上下文学习（ICL）能力","指令遵循（IF）能力"],"answer":[2],"why":"上下文学习指不更新参数，仅靠提示中的示例完成新任务。"},{"id":"e14","type":"single","ch":"c09","stem":"在自然语言处理任务中，以下属于分类任务的是（ ）","src":"期末真题","options":["根据句子生成摘要","将文本划分到预定义的主题类别","识别图像中的文本","根据文档生成关键词"],"answer":[1],"why":"把文本归入预定义类别是典型的文本分类任务。"},{"id":"e28","type":"single","ch":"c09","stem":"在自然语言处理（NLP）任务中，常用的词嵌入方法是（ ）","src":"期末真题","options":["哈夫曼编码","词袋模型（Bag of Words）哈希编码","Word2Vec","支持向量机（SVM）"],"answer":[2],"why":"Word2Vec 是经典词嵌入方法，把词映射为稠密向量并体现语义关联。"},{"id":"x703","type":"single","ch":"c09","stem":"Transformer 模型相比循环神经网络（RNN），核心优势不包括（ ）","src":"乐学","options":["仅依赖前一位置隐层状态计算","更好处理长距离依赖关系","通过自注意力机制建模词汇关联","支持并行计算，提升效率"],"answer":[0],"why":"“仅依赖前一位置隐层状态”恰是 RNN 的特点，不是 Transformer 的优势。"},{"id":"x704","type":"single","ch":"c09","stem":"大模型的“涌现能力”是指（ ）","src":"乐学","options":["规模达到阈值后，突然出现的新能力如思维链推理","仅在文本任务中体现的能力","小型模型也具备的通用能力","无需训练即可拥有的能力"],"answer":[0],"why":"涌现指模型规模超过某个阈值后突然表现出小模型不具备的能力。"},{"id":"x706","type":"judge","ch":"c09","stem":"大模型训练的“预训练阶段”主要使用海量无标注数据，通过自监督学习让模型学习通用知识。","src":"乐学","options":["正确","错误"],"answer":[0],"why":"预训练以自监督（如预测下一个词）方式从无标注语料学习通用表示。"},{"id":"x707","type":"judge","ch":"c09","stem":"Transformer 模型计算之所以慢是因为无法实现并行计算，必须逐词处理句子。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"自注意力可对整个序列并行计算，这正是它相对 RNN 的优势。"},{"id":"x708","type":"single","ch":"c09","stem":"相比 one-hot 编码，词嵌入的优势是（ ）","src":"乐学","options":["无需训练直接使用","仅能表示单个词语","向量维度更高","能体现词语间的语义关联（如“北京”和“上海”的相似性）"],"answer":[3],"why":"词嵌入是低维稠密向量，语义相近的词向量距离也近。"},{"id":"x709","type":"judge","ch":"c09","stem":"自然语言处理（NLP）的“基于规则的方法”无需引入语言学知识，仅依赖数据驱动。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"基于规则的方法恰恰依赖人工编写的语言学规则与知识；数据驱动是统计方法的特点。"},{"id":"m212","type":"single","ch":"c09","stem":"在自然语言处理中，词嵌入（Word Embedding）方法的主要目的是？（ ）","src":"MOOC","options":["将单词转换为固定长度的向量表示","将句子转换为语法结构","预测句子的语义角色","提取文本中的命名实体"],"answer":[0],"why":"词嵌入把离散的词映射为稠密向量，便于模型计算词间关系。"},{"id":"m213","type":"single","ch":"c09","stem":"以下哪项属于自然语言处理的常见评估指标？（ ）","src":"MOOC","options":["精度（Precision）","召回率（Recall）","以上皆是","F1值（F1-score）"],"answer":[2],"why":"精度、召回率、F1 值都是 NLP 分类任务的常见评价指标。"},{"id":"m214","type":"single","ch":"c09","stem":"自然语言处理中的核心问题之一是“词义消歧”（Word Sense Disambiguation），它的主要目的是：（ ）","src":"MOOC","options":["预测词性","分析句子的语法结构","判断多义词在上下文中的正确含义","识别句子的主语和宾语"],"answer":[2],"why":"词义消歧就是根据上下文确定多义词的具体义项。"},{"id":"m217","type":"judge","ch":"c09","stem":"词嵌入相比 one-hot 编码，能更高效地表示词语间的语义关联。","src":"MOOC","options":["正确","错误"],"answer":[0],"why":"one-hot 向量彼此正交，无法体现相似度；词嵌入的低维稠密向量可以。"},{"id":"r28","type":"single","ch":"c09","stem":"自然语言机器学习的内容不包括（ ）","src":"回忆版","options":["规则构建","数据预处理","模型学习","特征构建"],"answer":[0],"why":"机器学习流程是数据预处理、特征构建、模型学习与评估；“规则构建”属于基于规则的方法。"},{"id":"r30","type":"judge","ch":"c09","stem":"大语言模型就是一种神经网络。","src":"回忆版","options":["正确","错误"],"answer":[0],"why":"大语言模型基于 Transformer 这一神经网络结构，本质是深度神经网络。"},{"id":"d20","type":"single","ch":"c10","stem":"关于生成式人工智能，下列说法中正确的是（ ）","src":"试卷D","options":["生成式AI属于监督学习的一种，必须为每个输入提供精确的输出标签才能训练","生成式AI模型通过学习训练数据的分布，能够生成新的、与训练数据相似的内容","生成式AI的主要目标是对输入数据进行分类或预测标签","生成式AI只能处理文本数据，无法生成图像、音频或代码等其他类型的内容"],"answer":[1],"why":"生成式 AI 学习数据分布并采样生成新样本；B 对。A 错（可为无监督/自监督），C 是判别式模型的目标，D 错。"},{"id":"d24","type":"single","ch":"c10","stem":"生成式对抗网络（GAN）模型的基本组成部分包括（ ）","src":"试卷D","options":["循环单元和记忆单元","生成器和判别器","查询器和键值对","编码器和解码器"],"answer":[1],"why":"GAN 由生成器 G 与判别器 D 组成，二者对抗训练共同提升。"},{"id":"e30","type":"single","ch":"c10","stem":"大语言模型（如GPT-4）主要通过什么方式来生成文本？（ ）","src":"期末真题","options":["基于人工编程规则生成每个词","通过模仿人类语言的统计规律进行训练","使用固定的关键词库输出文本","依赖外部数据库检索信息并生成答案"],"answer":[1],"why":"大语言模型从海量文本中学习语言的统计规律（下一词预测），据此生成文本。"},{"id":"e33","type":"judge","ch":"c10","stem":"目前的大模型技术，已经实现了从弱人工智能到强人工智能的飞跃。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"当前大模型仍属弱人工智能，不具备通用自主意识意义上的强人工智能。"},{"id":"x701","type":"single","ch":"c10","stem":"生成式对抗网络（GAN）的两个核心组件是（ ）","src":"乐学","options":["编码器与分类器","生成器（G）与判别器（D）","编码器与解码器","生成器与编码器"],"answer":[1],"why":"GAN 由生成器造假、判别器鉴别，二者对抗训练。"},{"id":"x702","type":"single","ch":"c10","stem":"扩散模型的训练阶段核心操作是（ ）","src":"乐学","options":["仅对噪声数据去噪","向真实数据添加噪声，学习还原能力","直接生成逼真图像","无需迭代优化"],"answer":[1],"why":"扩散模型训练时逐步向数据加噪，再学习逆向去噪过程。"},{"id":"x705","type":"single","ch":"c10","stem":"扩散模型生成内容时，第一步操作是从什么状态开始？（ ）","src":"乐学","options":["真实图像","空白数据","模糊文本","纯噪声"],"answer":[3],"why":"生成时从标准高斯噪声出发，逐步去噪还原出数据。"},{"id":"x710","type":"judge","ch":"c10","stem":"生成式AI早期技术可灵活生成真实内容，无需依赖模板或规则。","src":"乐学","options":["正确","错误"],"answer":[1],"why":"早期生成式技术（模板、语法规则、马尔可夫链）高度依赖模板与规则。"},{"id":"m215","type":"single","ch":"c10","stem":"大语言模型训练的通用流程中，“人类引导模型方向”的步骤是？（ ）","src":"MOOC","options":["强化学习","预训练","训练奖励模型","有监督微调"],"answer":[3],"why":"有监督微调（SFT）用人工标注的示范数据让模型对齐人类意图与格式。"},{"id":"m216","type":"single","ch":"c10","stem":"大模型训练中，“奖励模型（RM）”的核心作用是？（ ）","src":"MOOC","options":["直接生成最终模型","对模型输出打分，为强化学习提供依据","仅用于预测阶段","替代有监督微调"],"answer":[1],"why":"奖励模型学习人类偏好，为 RLHF 中的强化学习提供奖励信号。"},{"id":"d02","type":"single","ch":"c11","stem":"关于具身智能（Embodied Intelligence）的未来发展方向之一是构建（ ），即智能体通过学习和经验积累，建立关于环境的内部模型，以预测未来状态","src":"试卷D","options":["世界模型","演化计算","多智能体系统","虚拟环境"],"answer":[0],"why":"世界模型（World Model）是智能体关于环境运作方式的内部表征，用于模拟和预测环境对动作的反应，从而支持规划与决策。"},{"id":"e27","type":"single","ch":"c11","stem":"群智能（Swarm Intelligence）模型的核心思想是（ ）","src":"期末真题","options":["系统通过集中的决策单元来处理问题","系统通过大量个体的简单规则交互形成复杂行为","系统依赖外部专家输入来指导决策","系统通过机器学习独立地进行数据分析"],"answer":[1],"why":"群智能由大量简单个体通过局部交互涌现出复杂群体行为，没有集中控制。"},{"id":"e38","type":"judge","ch":"c11","stem":"遗传算法在每次迭代中，仅依据个体的当前适应度值来选择参与交叉操作的个体，不考虑其他因素。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"选择还受选择策略（轮盘赌、锦标赛等）与随机性影响，交叉概率、变异概率等参数同样起作用。"},{"id":"x801","type":"single","ch":"c11","stem":"行为智能（Behavioral Intelligence）的核心观点主要是什么？（ ）","src":"乐学","options":["行为智能依赖复杂的内部数据模型","行为智能来自于身体与环境的直接作用","行为智能是从大脑中的神经网络产生的","行为智能基于复杂的算法"],"answer":[1],"why":"行为主义认为智能产生于身体与环境的交互（感知—行动循环）。"},{"id":"x802","type":"single","ch":"c11","stem":"行为智能的最主要的学习算法是哪个？（ ）","src":"乐学","options":["监督学习","强化学习","半监督学习","非监督学习"],"answer":[1],"why":"行为智能通过与环境交互、依据奖励调整行为，核心是强化学习。"},{"id":"x803","type":"single","ch":"c11","stem":"下列具身智能的关键特征不正确的是（ ）","src":"乐学","options":["主动感知","稠密奖励","第一人称视角","语言理解"],"answer":[1],"why":"稠密奖励是强化学习中的奖励设计方式，不是具身智能的关键特征。"},{"id":"x804","type":"single","ch":"c11","stem":"下列哪项不属于具身智能要解决的关键任务（ ）","src":"乐学","options":["视觉导航","视觉定位","人脸识别","具身问答"],"answer":[2],"why":"人脸识别属于传统计算机视觉识别任务，不属于具身智能的典型任务。"},{"id":"x805","type":"single","ch":"c11","stem":"在行为智能中，强化学习（Reinforcement Learning）主要解决什么问题（ ）","src":"乐学","options":["图像识别","动作优化","线性回归","数据聚类"],"answer":[1],"why":"强化学习让智能体学习在环境中如何行动以最大化累积奖励，即动作策略优化。"},{"id":"x806","type":"single","ch":"c11","stem":"下列对于群智能的描述正确的是（ ）","src":"乐学","options":["个体之间需要中央控制","群智能中的个体独立完成任务","智能体可以自主决策，无需协作","个体行为简单，协作时却能够产生复杂的行为特征"],"answer":[3],"why":"群智能的本质是简单个体通过协作涌现出复杂群体行为。"},{"id":"x807","type":"single","ch":"c11","stem":"群智能的优势不包括哪一项（ ）","src":"乐学","options":["自主性","适应性","集中性","协作性"],"answer":[2],"why":"群智能是去中心化的，集中性不是其优势。"},{"id":"x808","type":"single","ch":"c11","stem":"基本遗传算法采用的遗传算子不包括哪一项（ ）","src":"乐学","options":["交叉算子","选择算子","进化算子","变异算子"],"answer":[2],"why":"遗传算法的三个基本算子是选择、交叉、变异。"},{"id":"x809","type":"single","ch":"c11","stem":"群体智能系统通常具有的特点是（ ）","src":"乐学","options":["精确但效率低","个体完全独立行动","高度自适应性和容错性","依赖于中心节点的控制"],"answer":[2],"why":"去中心化的群体智能具有良好的自适应性与容错性。"},{"id":"x810","type":"single","ch":"c11","stem":"在行为智能领域，环境通常指（ ）","src":"乐学","options":["信息反馈","神经网络模型","智能体决策过程","智能体周围一切的因子影响"],"answer":[3],"why":"环境是智能体周围一切可感知、可作用的因素总和。"},{"id":"m218","type":"single","ch":"c11","stem":"具身智能系统的关键要素不包括以下哪一项？（ ）","src":"MOOC","options":["物理 / 虚拟环境","预设的固定行为模板","智能体的“身体”","感知与执行模块"],"answer":[1],"why":"具身智能强调感知—行动闭环与学习，而不是预设的固定行为模板。"},{"id":"m219","type":"single","ch":"c11","stem":"基本遗传算法的运行参数中，“终止进化的条件”通常是指以下哪项？（ ）","src":"MOOC","options":["变异概率（Pm）","进化代数（T）","群体中个体数量（N）","交叉概率（Pc）"],"answer":[1],"why":"常用最大进化代数或适应度不再提升作为终止条件。"},{"id":"m220","type":"single","ch":"c11","stem":"强化学习的核心目标是让智能体实现以下哪项？（ ）","src":"MOOC","options":["复制人类的所有行为","仅感知环境，不执行任何行动","仅处理静态环境中的固定任务","最大化完成任务时获得的“奖励”"],"answer":[3],"why":"强化学习通过最大化累积奖励来学习最优策略。"},{"id":"m221","type":"judge","ch":"c11","stem":"蚁群算法的核心机制是蚂蚁通过释放和感知信息素选择路径，信息素会随时间挥发并可被更新。","src":"MOOC","options":["正确","错误"],"answer":[0],"why":"信息素的正反馈与挥发是蚁群算法寻优的核心机制。"},{"id":"m222","type":"judge","ch":"c11","stem":"基本遗传算法仅需使用“选择算子”和“交叉算子”，无需依赖变异算子即可完成进化过程。","src":"MOOC","options":["正确","错误"],"answer":[1],"why":"变异算子负责引入新基因、维持种群多样性，是必需的基本算子。"},{"id":"r06","type":"single","ch":"c11","stem":"与单Agent相比，多智能体的特点不包括（ ）","src":"回忆版","options":["协作性","社会性","集中性","自治性"],"answer":[2],"why":"多智能体系统强调分布式、自治与协作，“集中性”不是其特点。"},{"id":"r12","type":"single","ch":"c11","stem":"基本遗传算法的构成要素不包括（ ）","src":"回忆版","options":["染色体编码方法","优化策略","适应度函数","遗传算子"],"answer":[1],"why":"遗传算法要素为编码、初始种群、适应度函数、遗传算子与运行参数；优化策略不是其构成要素。"},{"id":"r41","type":"judge","ch":"c11","stem":"蚁群算法的迭代搜索过程，需要根据每只蚂蚁的实时位置动态更新每条路径上的信息素浓度。","src":"回忆版","options":["正确","错误"],"answer":[0],"why":"蚂蚁经过路径时按路径长度释放信息素，同时信息素随时间挥发，形成正反馈寻优。"},{"id":"d21","type":"single","ch":"c12","stem":"在模数转换（A/D）过程中，将采样后的电压值转换为最接近的数字代码的过程称为（ ）","src":"试卷D","options":["采样","量化","滤波","编码"],"answer":[1],"why":"A/D 包括采样、量化、编码：采样把连续时间离散化，量化把连续幅值离散化（取最接近的量级），编码则把数值写成二进制。"},{"id":"d30","type":"single","ch":"c12","stem":"在计算机图形学中，关于矢量图的特点，下列描述正确的是（ ）","src":"试卷D","options":["矢量图使用数学公式描述几何图形，放大后不失真","矢量图放大后会出现马赛克或锯齿现象","矢量图通过记录像素点的颜色值来存储图像","矢量图文件的大小通常与图像的分辨率成正比"],"answer":[0],"why":"矢量图用点、线、面等几何图元及其数学属性描述图像，可无限放大不失真；B、C、D 是位图特征。"},{"id":"e04","type":"single","ch":"c12","stem":"以下关于声音采样频率的说法，正确的是（ ）","src":"期末真题","options":["采样频率越低，声音的动态范围越大","采样频率越高，声音还原度越好","采样频率不影响声音质量","采样频率与声音的压缩无关"],"answer":[1],"why":"采样频率越高，单位时间取样点越多，还原度越好，但数据量也越大。"},{"id":"e05","type":"single","ch":"c12","stem":"位图与矢量图相比，下列说法正确的是（ ）","src":"期末真题","options":["矢量图比位图文件更大","矢量图适合缩放操作而不会失真","位图是通过数学公式生成的","矢量图由像素点构成"],"answer":[1],"why":"矢量图用几何图元的数学描述存储，缩放不失真；位图由像素点构成。"},{"id":"e09","type":"single","ch":"c12","stem":"关于模数转换（A/D转换），以下说法错误的是（ ）","src":"期末真题","options":["模数转换器的分辨率越高，精度越高","模数转换器需要采样、量化和编码","模数转换器适用于所有信号类型，无需考虑频率范围","模数转换器性能受非线性失真影响"],"answer":[2],"why":"A/D 转换必须考虑输入信号的频率范围（受采样定理限制），C 说法错误。"},{"id":"e34","type":"judge","ch":"c12","stem":"采用音频压缩算法对音乐文件进行压缩，在减少文件大小以节省存储空间的同时，必定会使音乐音质严重受损。","src":"期末真题","options":["正确","错误"],"answer":[1],"why":"无损压缩可完全还原；即便有损压缩也可以通过较高码率把损伤控制到很小，并非“必定严重受损”。"},{"id":"x211","type":"single","ch":"c12","stem":"模拟信号数字化的过程的三个步骤中不包括（ ）","src":"乐学","options":["采样","量化","转换","编码"],"answer":[2],"why":"A/D 转换的三步是采样、量化、编码，没有“转换”这一步。"},{"id":"x212","type":"single","ch":"c12","stem":"和图像相比，图形的特点不是（ ）","src":"乐学","options":["可以缩放","文件小","矢量","计算量小"],"answer":[3],"why":"图形（矢量图）缩放不失真、文件小、由矢量描述，但渲染需实时计算路径，计算量并不小。"},{"id":"m206","type":"single","ch":"c12","stem":"图像序列中两幅相邻图像之间有很大的相关性，这种冗余属于（ ）","src":"MOOC","options":["时间冗余","空间冗余","信息熵冗余","视觉冗余"],"answer":[0],"why":"相邻帧之间的相关性属于时间冗余，可用帧间预测压缩。"},{"id":"m207","type":"single","ch":"c12","stem":"两分钟双声道，16位采样精度，22.05KHz采样频率声音的不压缩数据量约为（ ）","src":"MOOC","options":["10.09MB","10.35MB","5.05MB","10.58MB"],"answer":[0],"why":"数据量=时间×采样频率×采样位数×声道数=120×22050×16×2 bit=10,584,000 B≈10.09MiB。"},{"id":"m210","type":"judge","ch":"c12","stem":"声音数字化过程首先是要进行采样，指在模拟音频波形上每隔一定间隔取幅度值。","src":"MOOC","options":["正确","错误"],"answer":[0],"why":"采样的确是按固定时间间隔在模拟波形上取幅值。"},{"id":"m211","type":"judge","ch":"c12","stem":"图形在计算机中存储的是像素。","src":"MOOC","options":["正确","错误"],"answer":[1],"why":"图形（矢量图）存储的是几何图元的数学描述，图像才存储像素。"},{"id":"r04","type":"single","ch":"c12","stem":"影响计算机动画制作质量的核心因素不包括（ ）","src":"回忆版","options":["每一帧动画的分辨率大小","每一帧动画的图片尺寸大小","播放动画时，每秒播放的帧数数量","渲染动画的计算机运行速度快慢"],"answer":[3],"why":"分辨率、帧尺寸、帧率直接决定画面质量；渲染速度快慢影响的是制作效率，不是质量本身。"},{"id":"r29","type":"judge","ch":"c12","stem":"无论计算机屏幕显示的是矢量图片还是位图图片，放大图片时，都会产生模糊的现象，因为屏幕上的分辨率是固定不变的。","src":"回忆版","options":["正确","错误"],"answer":[1],"why":"矢量图按几何描述重新渲染，放大后依然清晰；只有位图放大会出现模糊或锯齿。"}]};
+
+</script>
+<script>
+/* ============================================================
+   人工智能与计算科学 · 刷题终端
+   纯前端单页应用：题库内嵌（assets/data.js），进度存 localStorage。
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* ---------------- 数据 ---------------- */
+  var D = window.QUIZ_DATA || { questions: [], chapters: [], course: "题库" };
+  var Q = D.questions || [];
+  var CH = D.chapters || [];
+  var byId = {};
+  Q.forEach(function (q) { byId[q.id] = q; });
+  var LET = ["A", "B", "C", "D", "E", "F"];
+  var chName = function (id) {
+    for (var i = 0; i < CH.length; i++) if (CH[i].id === id) return CH[i].name;
+    return "";
+  };
+
+  /* ---------------- 存储 ---------------- */
+  var mem = {};
+  var storeOK = true;
+  try {
+    localStorage.setItem("__aic_t", "1");
+    localStorage.removeItem("__aic_t");
+  } catch (e) { storeOK = false; }
+
+  function load(k, def) {
+    try {
+      var raw = storeOK ? localStorage.getItem(k) : mem[k];
+      if (raw == null) return def;
+      var v = JSON.parse(raw);
+      return v == null ? def : v;
+    } catch (e) { return def; }
+  }
+  function save(k, v) {
+    var raw = JSON.stringify(v);
+    try {
+      if (storeOK) localStorage.setItem(k, raw); else mem[k] = raw;
+    } catch (e) { mem[k] = raw; storeOK = false; }
+  }
+
+  var K = {
+    prog: "aic.prog.v1",
+    cfg: "aic.cfg.v1",
+    daily: "aic.daily.v1",
+    exam: "aic.exam.v1",
+    cursor: "aic.cursor.v1"
+  };
+
+  var prog = load(K.prog, {});
+  var daily = load(K.daily, {});
+  var examHist = load(K.exam, []);
+  var cursors = load(K.cursor, {});
+  var cfg = Object.assign({ theme: "light", font: 16, sound: true, size: 20 }, load(K.cfg, {}));
+  if (cfg.size !== 0 && [10, 20, 30, 50].indexOf(cfg.size) < 0) cfg.size = 20;
+
+  function P(id) {
+    if (!prog[id]) prog[id] = { seen: 0, right: 0, wrong: 0, ok: false, inWrong: false, fav: false, streak: 0, at: 0 };
+    return prog[id];
+  }
+
+  /* ---------------- 工具 ---------------- */
+  function $(s) { return document.querySelector(s); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function shuffle(a) {
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+  function dkey(d) {
+    d = d || new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function fmtClock(ms) {
+    if (ms < 0) ms = 0;
+    var s = Math.floor(ms / 1000);
+    var m = Math.floor(s / 60);
+    s = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function ansText(q) {
+    if (!q) return "";
+    if (q.type === "fill") return esc(q.answerText);
+    return q.answer.map(function (i) { return LET[i] + ". " + esc(q.options[i]); }).join("　");
+  }
+  function toast(msg) {
+    var t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("on"); }, 1700);
+  }
+
+  /* 音效 */
+  var actx = null;
+  function beep(ok) {
+    if (!cfg.sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var seq = ok ? [[660, 0], [990, .07]] : [[200, 0], [150, .09]];
+      seq.forEach(function (p) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = "square"; o.frequency.value = p[0];
+        g.gain.setValueAtTime(.0001, actx.currentTime + p[1]);
+        g.gain.exponentialRampToValueAtTime(.06, actx.currentTime + p[1] + .01);
+        g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + p[1] + .08);
+        o.connect(g); g.connect(actx.destination);
+        o.start(actx.currentTime + p[1]); o.stop(actx.currentTime + p[1] + .09);
+      });
+    } catch (e) { /* 静默失败 */ }
+  }
+
+  /* ---------------- 状态 ---------------- */
+  var S = {
+    view: "home",
+    queue: [],
+    i: 0,
+    picked: [],
+    fillText: "",
+    answered: false,
+    okFlag: false,
+    exam: false,
+    examEnd: 0,
+    examStart: 0,
+    ans: {},            // 考试作答：id -> {sel:[], text:""}
+    timer: 0,
+    ch: "all",
+    sess: { n: 0, ok: 0, wrong: [] },
+    hist: [],           // 本轮已答题记录，用于回看
+    result: null
+  };
+
+  function cur() { return S.queue[S.i]; }
+  function isExam() { return !!S.exam; }
+  function chPool(ch) {
+    return ch === "all" ? Q.slice() : Q.filter(function (q) { return q.ch === ch; });
+  }
+
+  /* ---------------- 统计 ---------------- */
+  function overall() {
+    var covered = 0, R = 0, W = 0, wrong = 0, fav = 0;
+    for (var i = 0; i < Q.length; i++) {
+      var p = prog[Q[i].id];
+      if (!p) continue;
+      if (p.seen) covered++;
+      R += p.right || 0;
+      W += p.wrong || 0;
+      if (p.inWrong) wrong++;
+      if (p.fav) fav++;
+    }
+    return {
+      total: Q.length, covered: covered, R: R, W: W, wrong: wrong, fav: fav,
+      acc: R + W ? Math.round(R / (R + W) * 100) : null
+    };
+  }
+  function chapterRows() {
+    return CH.map(function (c) {
+      var qs = Q.filter(function (q) { return q.ch === c.id; });
+      var cov = 0, R = 0, W = 0;
+      qs.forEach(function (q) {
+        var p = prog[q.id];
+        if (p && p.seen) cov++;
+        if (p) { R += p.right || 0; W += p.wrong || 0; }
+      });
+      return { c: c, total: qs.length, cov: cov, acc: R + W ? Math.round(R / (R + W) * 100) : null };
+    });
+  }
+  function last7() {
+    var out = [], base = new Date();
+    base.setHours(0, 0, 0, 0);
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(base.getTime());
+      d.setDate(base.getDate() - i);
+      var k = dkey(d), v = daily[k] || { n: 0, r: 0 };
+      out.push({ k: k, label: (d.getMonth() + 1) + "/" + d.getDate(), n: v.n, r: v.r });
+    }
+    return out;
+  }
+  function todayStat() {
+    var v = daily[dkey()] || { n: 0, r: 0 };
+    return { n: v.n || 0, r: v.r || 0 };
+  }
+  function wrongList() {
+    return Q.filter(function (q) { var p = prog[q.id]; return p && p.inWrong; })
+      .sort(function (a, b) { return (P(b.id).wrong || 0) - (P(a.id).wrong || 0); });
+  }
+  function favList() {
+    return Q.filter(function (q) { var p = prog[q.id]; return p && p.fav; });
+  }
+
+  /* ---------------- 出题 ---------------- */
+  function weight(q) {
+    var p = prog[q.id] || {};
+    var w = 10;
+    if (p.inWrong) w += 34;
+    if (p.fav) w += 12;
+    if (!p.seen) w += 10;
+    if (p.wrong) w += Math.min(p.wrong, 6) * 5;
+    if (p.ok) w -= 3;
+    return Math.max(1, w);
+  }
+  function weightedPick(arr, n) {
+    var rest = arr.slice(), out = [];
+    while (out.length < n && rest.length) {
+      var ws = rest.map(weight), total = 0, i;
+      for (i = 0; i < ws.length; i++) total += ws[i];
+      var r = Math.random() * total, k = 0;
+      for (; k < rest.length; k++) { r -= ws[k]; if (r <= 0) break; }
+      if (k >= rest.length) k = rest.length - 1;
+      out.push(rest.splice(k, 1)[0]);
+    }
+    return out;
+  }
+
+  function buildSeq(ch, n) {
+    var pool = chPool(ch);
+    var last = cursors[ch] || "";
+    var start = 0;
+    for (var i = 0; i < pool.length; i++) if (pool[i].id === last) { start = (i + 1) % pool.length; break; }
+    var want = n || pool.length;
+    var out = [];
+    for (var k = 0; k < Math.min(want, pool.length); k++) out.push(pool[(start + k) % pool.length]);
+    return out;
+  }
+  function buildSmart(ch, n) {
+    var pool = chPool(ch);
+    var target = Math.min(n || pool.length, pool.length);
+    var wrong = pool.filter(function (q) { var p = prog[q.id]; return p && p.inWrong; });
+    var head = weightedPick(wrong, Math.min(wrong.length, Math.ceil(target / 3)));
+    var rest = pool.filter(function (q) { return head.indexOf(q) < 0; });
+    var tail = weightedPick(rest, target - head.length);
+    return shuffle(head.concat(tail));
+  }
+
+  /* ---------------- 开始练习 ---------------- */
+  function startDrill(mode, ch) {
+    ch = ch || "all";
+    var pool = chPool(ch);
+    if (!pool.length) { toast("该专题暂无题目"); return; }
+    var n = cfg.size === 0 ? pool.length : Math.min(cfg.size, pool.length);
+    var list;
+    if (mode === "seq") list = buildSeq(ch, n);
+    else if (mode === "rand") list = shuffle(pool).slice(0, n);
+    else if (mode === "wrong") list = wrongList();
+    else if (mode === "fav") list = favList();
+    else list = buildSmart(ch, n);
+
+    if (!list.length) { toast("这里还是空的"); return; }
+    clearTimer();
+    S.exam = false;
+    S.queue = list;
+    S.i = 0;
+    S.picked = [];
+    S.fillText = "";
+    S.answered = false;
+    S.ch = ch;
+    S.sess = { n: 0, ok: 0, wrong: [] };
+    S.hist = [];
+    S.result = null;
+    S.view = "drill";
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function startExam() {
+    var singles = shuffle(Q.filter(function (q) { return q.type === "single"; })).slice(0, 14);
+    var judges = shuffle(Q.filter(function (q) { return q.type === "judge"; })).slice(0, 4);
+    var fills = shuffle(Q.filter(function (q) { return q.type === "fill"; })).slice(0, 2);
+    var list = shuffle(singles.concat(judges, fills));
+    if (!list.length) return;
+    clearTimer();
+    S.exam = true;
+    S.examStart = Date.now();
+    S.examEnd = Date.now() + 15 * 60 * 1000;
+    S.queue = list;
+    S.i = 0;
+    S.ans = {};
+    S.answered = false;
+    S.hist = [];
+    S.result = null;
+    S.view = "drill";
+    render();
+    window.scrollTo(0, 0);
+    S.timer = setInterval(tick, 500);
+  }
+
+  function clearTimer() {
+    if (S.timer) { clearInterval(S.timer); S.timer = 0; }
+  }
+  function tick() {
+    if (!S.exam) { clearTimer(); return; }
+    var left = S.examEnd - Date.now();
+    if (left <= 0) { submitExam(true); return; }
+    var el = $("#clock");
+    if (el) { el.textContent = fmtClock(left); el.classList.toggle("low", left < 60000); }
+    var bar = $("#etime");
+    if (bar) bar.style.width = Math.max(0, left / (15 * 60 * 1000) * 100) + "%";
+  }
+
+  /* ---------------- 作答 ---------------- */
+  function normalize(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[\s\u3000]/g, "")
+      .replace(/[，。、；：？！,;:?!'"“”‘’《》<>()（）\[\]【】]/g, "")
+      .replace(/[×*]/g, "x")
+      .replace(/[₀-₉]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x2080 + 48); });
+  }
+  function checkFill(q, text) {
+    var n = normalize(text);
+    if (!n) return false;
+    var cands = [q.answerText].concat(q.alts || []);
+    var TAIL = /^(k|m|g|kb|mb|gb|b)?(字节|存储单元|存储器|芯片|位|个|次|进制|进制数|条|题|%|分|px|hz)?(2|8|10|16)?$/i;
+    for (var i = 0; i < cands.length; i++) {
+      var a = normalize(cands[i]);
+      if (!a) continue;
+      if (n === a) return true;
+      // 允许在答案后带单位/量词，如 “16” → “16K字节”、“DA” → “(DA)16”
+      if (n.indexOf(a) === 0 && TAIL.test(n.slice(a.length))) return true;
+      var fa = parseFloat(a), fn = parseFloat(n);
+      if (isFinite(fa) && isFinite(fn) && Math.abs(fa - fn) < 1e-9) return true;
+    }
+    return false;
+  }
+  function judgeAnswer(q, rec) {
+    if (q.type === "fill") return checkFill(q, rec && rec.text);
+    var sel = (rec && rec.sel) || [];
+    if (sel.length !== q.answer.length) return false;
+    for (var i = 0; i < q.answer.length; i++) if (sel.indexOf(q.answer[i]) < 0) return false;
+    return true;
+  }
+
+  function record(q, ok) {
+    var p = P(q.id);
+    p.seen = (p.seen || 0) + 1;
+    p.at = Date.now();
+    if (ok) {
+      p.right = (p.right || 0) + 1;
+      p.ok = true;
+      if (p.inWrong) {
+        p.streak = (p.streak || 0) + 1;
+        if (p.streak >= 2) { p.inWrong = false; p.streak = 0; }
+      }
+    } else {
+      p.wrong = (p.wrong || 0) + 1;
+      p.ok = false;
+      p.inWrong = true;
+      p.streak = 0;
+    }
+    save(K.prog, prog);
+
+    var k = dkey();
+    if (!daily[k]) daily[k] = { n: 0, r: 0 };
+    daily[k].n++;
+    if (ok) daily[k].r++;
+    save(K.daily, daily);
+  }
+
+  function pick(i) {
+    if (S.answered) return;
+    var q = cur();
+    if (!q || !q.options || i >= q.options.length) return;
+
+    if (isExam()) {
+      var rec = S.ans[q.id] || (S.ans[q.id] = { sel: [], text: "" });
+      rec.sel = [i];
+      if (S.i + 1 < S.queue.length) {
+        S.i++;
+        S.answered = false;
+      }
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    S.picked = [i];
+    grade();
+  }
+
+  function submitFill() {
+    if (S.answered) return;
+    var q = cur();
+    if (!q) return;
+    if (isExam()) {
+      var rec = S.ans[q.id] || (S.ans[q.id] = { sel: [], text: "" });
+      rec.text = S.fillText;
+      if (S.i + 1 < S.queue.length) {
+        S.i++;
+        S.picked = [];
+        S.fillText = "";
+        S.answered = false;
+      } else {
+        toast("已是最后一题，可以交卷了");
+      }
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    grade();
+  }
+
+  function grade() {
+    var q = cur();
+    if (!q) return;
+    var ok = q.type === "fill" ? checkFill(q, S.fillText) : judgeAnswer(q, { sel: S.picked });
+    S.answered = true;
+    S.okFlag = ok;
+    S.sess.n++;
+    if (ok) S.sess.ok++; else S.sess.wrong.push(q);
+    S.hist.push({ id: q.id, picked: S.picked.slice(), text: S.fillText, ok: ok });
+    record(q, ok);
+    // 顺序刷题记下位置
+    if (!isExam()) {
+      var nx = S.queue[S.i + 1];
+      cursors[S.ch] = nx ? nx.id : (S.queue[0] ? S.queue[0].id : "");
+      save(K.cursor, cursors);
+    }
+    beep(ok);
+    render();
+  }
+
+  function nextQ(auto) {
+    if (isExam()) {
+      if (S.i + 1 >= S.queue.length) { submitExam(false); return; }
+      S.i++;
+      S.answered = false;
+      S.picked = [];
+      S.fillText = "";
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (!S.answered) { toast("先作答，再下一题"); return; }
+    if (S.i + 1 >= S.queue.length) { finishSession(); return; }
+    S.i++;
+    restore(cur());
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  // 把某题在本轮的作答状态还原到界面上（用于前后翻题，不重复计分）
+  function restore(q) {
+    var rec = null;
+    for (var k = S.hist.length - 1; k >= 0; k--) if (S.hist[k].id === q.id) { rec = S.hist[k]; break; }
+    if (rec) {
+      S.answered = true;
+      S.okFlag = rec.ok;
+      S.picked = rec.picked.slice();
+      S.fillText = rec.text;
+    } else {
+      S.answered = false;
+      S.okFlag = false;
+      S.picked = [];
+      S.fillText = "";
+    }
+  }
+
+  function prevQ() {
+    if (S.i <= 0) return;
+    S.i--;
+    if (isExam()) {
+      S.answered = false;
+      S.picked = [];
+      S.fillText = "";
+    } else {
+      var q = cur();
+      restore(q);
+    }
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function finishSession() {
+    S.result = { kind: "session", total: S.sess.n, ok: S.sess.ok, wrong: S.sess.wrong.slice() };
+    S.view = "result";
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function submitExam(auto) {
+    if (!S.exam) return;
+    clearTimer();
+    var got = 0, rows = [];
+    S.queue.forEach(function (q) {
+      var rec = S.ans[q.id] || {};
+      var ok = judgeAnswer(q, rec);
+      if (ok) got++;
+      record(q, ok);
+      rows.push({ q: q, ok: ok, sel: rec.sel || [], text: rec.text || "" });
+    });
+    var total = S.queue.length;
+    var score = Math.round(got / total * 100);
+    examHist.push({ at: Date.now(), score: score, got: got, total: total, ms: Date.now() - S.examStart });
+    if (examHist.length > 30) examHist = examHist.slice(-30);
+    save(K.exam, examHist);
+    S.exam = false;
+    S.result = { kind: "exam", score: score, got: got, total: total, rows: rows, ms: Date.now() - S.examStart, auto: !!auto };
+    S.view = "result";
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function toggleFav() {
+    var q = cur();
+    if (!q) return;
+    var p = P(q.id);
+    p.fav = !p.fav;
+    save(K.prog, prog);
+    toast(p.fav ? "已加入收藏" : "已取消收藏");
+    render();
+  }
+
+  /* ---------------- 视图：首页 ---------------- */
+  function vHome() {
+    var st = overall(), t = todayStat();
+    var h = "";
+    h += '<section class="hero rise">' +
+      '<div class="sub">Drill Terminal · ' + Q.length + ' 题 · ' + CH.length + ' 专题</div>' +
+      '<h1>' + esc(D.course || "人工智能与计算科学") + ' · 刷题</h1>' +
+      '<p>' + CH.length + ' 个专题、单选 / 判断 / 填空三种题型。答完立刻看解析，错题自动归集，模拟考试按题型配比出卷。</p>' +
+      '<div class="k4">' +
+      '<div class="k"><div class="n">' + st.total + '</div><div class="l">题库总量</div></div>' +
+      '<div class="k"><div class="n">' + st.covered + '</div><div class="l">已练题数</div></div>' +
+      '<div class="k"><div class="n">' + (st.acc == null ? "—" : st.acc) + (st.acc == null ? "" : "<small>%</small>") + '</div><div class="l">总正确率</div></div>' +
+      '<div class="k"><div class="n">' + st.wrong + '</div><div class="l">错题待清</div></div>' +
+      '</div></section>';
+
+    h += '<div class="sec">开始练习</div>';
+    h += '<div class="modes">' +
+      modeBtn("smart", "01", "智能练习", "按错题、未做与熟练度加权抽题", "solid") +
+      modeBtn("seq", "02", "顺序刷题", "按题号推进，自动记住上次位置") +
+      modeBtn("rand", "03", "随机抽题", "打乱题库，抽查掌握程度") +
+      modeBtn("exam", "04", "模拟考试", "20 题 · 15 分钟 · 交卷判分") +
+      '</div>';
+
+    if (st.wrong) {
+      h += '<div class="sec">待清错题</div>';
+      h += '<div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
+        '<div style="flex:1;min-width:180px"><b style="font-family:var(--f-head)">错题本里有 ' + st.wrong + ' 题</b>' +
+        '<div class="dim" style="font-size:12.5px">连续答对 2 次会自动移出</div></div>' +
+        '<button class="btn primary sm" data-act="start" data-mode="wrong">开始清错题</button></div>';
+    }
+
+    h += '<div class="sec">按专题练习</div>';
+    h += '<div class="chaps">';
+    chapterRows().forEach(function (r) {
+      var pct = r.total ? Math.round(r.cov / r.total * 100) : 0;
+      var accTxt = r.acc == null ? "未练" : r.acc + "%";
+      h += '<button class="chap" data-act="start" data-mode="smart" data-ch="' + r.c.id + '">' +
+        '<span class="nm">' + esc(r.c.name) + '<span class="c">' + r.total + ' 题</span></span>' +
+        '<span class="pct">' + pct + "% · " + accTxt + '</span>' +
+        '<span class="bar"><i class="' + (r.acc != null && r.acc < 60 ? "hatch" : "") + '" style="width:' + pct + '%"></i></span>' +
+        '</button>';
+    });
+    h += '</div>';
+    h += '<div class="dim" style="font-size:11.5px;margin-top:8px;letter-spacing:.02em">右侧两个数字依次为：覆盖进度 · 正确率（未练为“未练”）</div>';
+
+    h += '<div class="sec">今日</div>';
+    h += '<div class="card" style="display:flex;gap:26px;flex-wrap:wrap">' +
+      '<div><div class="mono" style="font-size:26px">' + t.n + '</div><div class="dim" style="font-size:12px">今日已答</div></div>' +
+      '<div><div class="mono" style="font-size:26px">' + (t.n ? Math.round(t.r / t.n * 100) + "%" : "—") + '</div><div class="dim" style="font-size:12px">今日正确率</div></div>' +
+      '<div style="flex:1;min-width:150px" class="dim">' +
+      (t.n >= 30 ? "今天的量够了，剩下的交给睡眠。" : t.n > 0 ? "状态在线，继续保持。" : "还没有开始，先来 20 题热热身。") +
+      '</div></div>';
+    return h;
+  }
+
+  function modeBtn(mode, idx, title, desc, extra) {
+    return '<button class="mode ' + (extra || "") + '" data-act="start" data-mode="' + mode + '">' +
+      '<span class="t"><span class="idx">' + idx + '</span>' + esc(title) + '</span>' +
+      '<span class="d">' + esc(desc) + '</span></button>';
+  }
+
+  /* ---------------- 视图：刷题 ---------------- */
+  function vDrill() {
+    var q = cur();
+    if (!q) return '<div class="empty"><div class="e1">没有题目</div><div class="e2">回到首页选择一个练习模式</div></div>';
+    var exam = isExam();
+    var total = S.queue.length;
+    var pct = Math.round((S.i + (S.answered && !exam ? 1 : 0)) / total * 100);
+    var typeName = q.type === "single" ? "单选题" : q.type === "judge" ? "判断题" : "填空题";
+    var h = "";
+
+    if (exam) {
+      var left = Math.max(0, S.examEnd - Date.now());
+      var doneN = Object.keys(S.ans).filter(function (id) {
+        var r = S.ans[id];
+        return r && ((r.sel && r.sel.length) || r.text);
+      }).length;
+      h += '<div class="exam-top">' +
+        '<span class="lb">剩余</span><span class="clock' + (left < 60000 ? " low" : "") + '" id="clock">' + fmtClock(left) + '</span>' +
+        '<span class="mono" style="font-size:11px;opacity:.65">已答 ' + doneN + '</span>' +
+        '<span style="flex:1"></span>' +
+        '<span class="mono" style="font-size:12px">' + (S.i + 1) + " / " + total + '</span>' +
+        '</div>' +
+        '<div class="progress"><i id="etime" style="width:' + (left / (15 * 60 * 1000) * 100) + '%"></i></div>';
+    } else {
+      h += '<div class="qtop">' +
+        '<span class="qmeta">' + (S.i + 1) + " / " + total + '</span>' +
+        '<span class="tag">' + esc(chName(q.ch)) + '</span>' +
+        '<span class="tag">' + esc(q.src) + '</span>' +
+        '<span class="sp"></span>' +
+        '<button class="btn ghost sm" data-act="fav">' + ((prog[q.id] || {}).fav ? "★ 已收藏" : "☆ 收藏") + '</button>' +
+        '</div>' +
+        '<div class="progress"><i style="width:' + pct + '%"></i></div>';
+    }
+
+    h += '<div class="qcard rise">' +
+      '<span class="qtype">' + typeName + '</span>' +
+      '<h2 class="qstem' + (q.type === "fill" ? " fill-blank" : "") + '">' + esc(q.stem) + '</h2>';
+
+    if (q.type === "fill") {
+      var rec = exam ? (S.ans[q.id] || {}) : {};
+      var val = exam ? (rec.text || "") : (S.answered ? S.fillText : S.fillText);
+      var disabled = !exam && S.answered;
+      h += '<div class="fillrow">' +
+        '<input id="fillInput" type="text" autocomplete="off" spellcheck="false" placeholder="输入答案后回车"' +
+        ' value="' + esc(val) + '"' + (disabled ? " disabled" : "") + '>' +
+        (exam ? "" : (S.answered ? "" : '<button class="btn primary" data-act="submitFill">提交</button>')) +
+        '</div>';
+    } else {
+      h += optionsHTML(q);
+    }
+    h += '</div>';
+
+    if (!exam && S.answered) h += fbHTML(q, S.okFlag);
+
+    h += '<div class="dock">';
+    if (!exam) {
+      h += '<button class="btn ghost" data-act="prev"' + (S.i === 0 ? " disabled" : "") + '>← 上一题</button>';
+      h += '<span class="sp"></span>';
+      h += S.answered
+        ? '<button class="btn primary" data-act="next">' + (S.i + 1 >= total ? "完成本轮" : "下一题 →") + '</button>'
+        : '<span class="qmeta">' + (q.type === "fill" ? "输入答案后回车提交" : "选择答案后自动判分") + '</span>';
+    } else {
+      h += '<button class="btn ghost" data-act="prev"' + (S.i === 0 ? " disabled" : "") + '>← 上一题</button>';
+      h += '<span class="sp"></span>';
+      h += '<button class="btn" data-act="examSubmit">交卷</button>';
+      h += '<button class="btn primary" data-act="next">' + (S.i + 1 >= total ? "交卷 →" : "下一题 →") + '</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function optionsHTML(q) {
+    var exam = isExam();
+    var sel = exam ? ((S.ans[q.id] || {}).sel || []) : S.picked;
+    return q.options.map(function (op, i) {
+      var cls = ["opt"], isSel = sel.indexOf(i) >= 0;
+      if (!exam && S.answered) {
+        if (q.answer.indexOf(i) >= 0) cls.push("ok");
+        else if (isSel) cls.push("bad");
+        else cls.push("fade");
+      } else if (isSel) cls.push("sel");
+      var dis = (!exam && S.answered) ? " disabled" : "";
+      return '<button class="' + cls.join(" ") + '" data-act="pick" data-i="' + i + '"' + dis + '>' +
+        '<span class="k">' + LET[i] + '</span><span class="x">' + esc(op) + '</span></button>';
+    }).join("");
+  }
+
+  function fbHTML(q, ok) {
+    var ansTxt = ansText(q);
+    var yourTxt = q.type === "fill"
+      ? esc(S.fillText)
+      : S.picked.map(function (i) { return LET[i] + ". " + esc(q.options[i]); }).join("　");
+    return '<div class="fb ' + (ok ? "ok" : "bad") + ' rise">' +
+      '<div class="hd">' + (ok ? "✓ 回答正确" : "✗ 回答错误") + '</div>' +
+      '<div class="ans"><span class="dim">正确答案：</span><b>' + ansTxt + '</b></div>' +
+      (!ok ? '<div class="ans dim" style="font-size:13px">你的答案：' + (yourTxt || "（空）") + '</div>' : '') +
+      (q.why ? '<div class="why">' + esc(q.why) + '</div>' : '') +
+      '<div class="src">来源 · ' + esc(q.src) + '</div>' +
+      '</div>';
+  }
+
+  /* ---------------- 视图：错题 ---------------- */
+  function vWrong() {
+    var wl = wrongList(), fl = favList();
+    var h = "";
+    if (!wl.length) {
+      h += '<div class="empty rise"><div class="e1">错题本是空的</div><div class="e2">答错一题就会自动进来；连续答对 2 次才会离开。</div>' +
+        '<div style="margin-top:16px"><button class="btn primary" data-act="start" data-mode="smart">去练几题</button></div></div>';
+    } else {
+      h += '<div class="sec">错题本 · ' + wl.length + ' 题</div>';
+      h += '<div style="display:flex;gap:10px;margin-bottom:14px">' +
+        '<button class="btn primary" data-act="start" data-mode="wrong">开始清错题</button>' +
+        '</div>';
+      h += wl.map(function (q) {
+        var p = prog[q.id] || {};
+        return '<div class="list-item">' +
+          '<div class="st">' + esc(q.stem) + '</div>' +
+          '<div class="an">答案：<b>' + ansText(q) + '</b></div>' +
+          '<div class="mt">' +
+          '<span class="tag">' + esc(chName(q.ch)) + '</span>' +
+          '<span class="wrong-n">错 ' + (p.wrong || 0) + '</span>' +
+          '<span class="sp"></span>' +
+          '<button class="btn ghost sm" data-act="practiceOne" data-id="' + q.id + '">练这题</button>' +
+          '<button class="btn ghost sm" data-act="dropWrong" data-id="' + q.id + '">移出</button>' +
+          '</div></div>';
+      }).join("");
+    }
+
+    if (fl.length) {
+      h += '<div class="sec">收藏 · ' + fl.length + ' 题</div>';
+      h += '<div style="margin-bottom:12px"><button class="btn sm" data-act="start" data-mode="fav">练习收藏题</button></div>';
+      h += fl.map(function (q) {
+        return '<div class="list-item">' +
+          '<div class="st">' + esc(q.stem) + '</div>' +
+          '<div class="an">答案：<b>' + ansText(q) + '</b></div>' +
+          '<div class="mt"><span class="tag">' + esc(chName(q.ch)) + '</span><span class="sp"></span>' +
+          '<button class="btn ghost sm" data-act="practiceOne" data-id="' + q.id + '">练这题</button>' +
+          '<button class="btn ghost sm" data-act="dropFav" data-id="' + q.id + '">取消收藏</button>' +
+          '</div></div>';
+      }).join("");
+    }
+    return h;
+  }
+
+  /* ---------------- 视图：统计 ---------------- */
+  function vStats() {
+    var st = overall(), days = last7(), rows = chapterRows();
+    var maxN = 1;
+    days.forEach(function (d) { if (d.n > maxN) maxN = d.n; });
+    var h = "";
+    h += '<div class="sec">总览</div>';
+    h += '<div class="k2">' +
+      '<div class="bigstat"><div class="n">' + (st.R + st.W) + '</div><div class="l">累计作答次数</div></div>' +
+      '<div class="bigstat"><div class="n">' + (st.acc == null ? "—" : st.acc) + (st.acc == null ? "" : "<small>%</small>") + '</div><div class="l">总正确率</div></div>' +
+      '<div class="bigstat"><div class="n">' + st.covered + '<small>/' + st.total + '</small></div><div class="l">已练题目</div></div>' +
+      '<div class="bigstat"><div class="n">' + examHist.length + '</div><div class="l">模拟考试次数</div></div>' +
+      '</div>';
+
+    h += '<div class="sec">近 7 天</div>';
+    h += '<div class="card"><div class="days">' +
+      days.map(function (d) {
+        var hp = d.n ? Math.max(6, Math.round(d.n / maxN * 76)) : 2;
+        return '<div class="d' + (d.n ? "" : " zero") + '"><b>' + (d.n || "") + '</b>' +
+          '<i style="height:' + hp + 'px"></i><span>' + d.label + '</span></div>';
+      }).join("") +
+      '</div><div class="dim" style="font-size:12px;margin-top:8px">最近 7 天每日答题量（柱高按当天题数缩放）</div></div>';
+
+    h += '<div class="sec">专题掌握度</div>';
+    h += '<div class="card">';
+    rows.forEach(function (r) {
+      var w = r.acc == null ? 0 : r.acc;
+      h += '<div class="rowline"><span class="nm">' + esc(r.c.name) + '</span>' +
+        '<span class="v">' + (r.acc == null ? "—" : r.acc + "%") + '</span>' +
+        '<span style="width:90px;height:5px;background:var(--paper-3);position:relative;display:inline-block">' +
+        '<i style="position:absolute;inset:0 auto 0 0;background:' + (w >= 80 ? "var(--ok)" : w >= 60 ? "var(--accent)" : "var(--accent-2)") + ';width:' + w + '%"></i></span>' +
+        '</div>';
+    });
+    h += '</div>';
+
+    var hot = Q.filter(function (q) { var p = prog[q.id]; return p && p.wrong > 0; })
+      .sort(function (a, b) { return P(b.id).wrong - P(a.id).wrong; }).slice(0, 5);
+    if (hot.length) {
+      h += '<div class="sec">最需要巩固</div>';
+      h += '<div class="card">';
+      hot.forEach(function (q) {
+        h += '<div class="rowline"><span class="nm" style="font-size:13px">' + esc(q.stem.slice(0, 40)) + (q.stem.length > 40 ? "…" : "") + '</span>' +
+          '<span class="v" style="color:var(--bad)">错 ' + P(q.id).wrong + '</span></div>';
+      });
+      h += '</div>';
+    }
+
+    if (examHist.length) {
+      h += '<div class="sec">考试记录</div>';
+      h += '<div class="card">';
+      examHist.slice(-6).reverse().forEach(function (e) {
+        var d = new Date(e.at);
+        h += '<div class="rowline"><span class="nm">' + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate() +
+          ' <span class="dim">' + (e.total || 20) + " 题</span></span>" +
+          '<span class="v" style="color:' + (e.score >= 80 ? "var(--ok)" : e.score >= 60 ? "var(--ink)" : "var(--bad)") + '">' + e.score + ' 分</span></div>';
+      });
+      h += '</div>';
+    }
+    return h;
+  }
+
+  /* ---------------- 视图：设置 ---------------- */
+  function vMe() {
+    var h = "";
+    h += '<div class="sec">外观</div>';
+    h += '<div class="card">' +
+      '<div class="setrow"><div class="tx"><b>深色模式</b><span>夜里刷题不刺眼</span></div>' +
+      '<button class="sw ' + (cfg.theme === "dark" ? "on" : "") + '" data-act="toggleTheme" aria-label="深色模式"></button></div>' +
+      '<div class="setrow"><div class="tx"><b>正文字号</b><span>当前 ' + cfg.font + ' px</span></div>' +
+      '<input type="range" min="14" max="19" step="1" value="' + cfg.font + '" id="fontRange" data-act="font">' +
+      '</div></div>';
+
+    h += '<div class="sec">练习</div>';
+    h += '<div class="card">' +
+      '<div class="setrow"><div class="tx"><b>每轮题量</b><span>智能 / 顺序 / 随机模式生效</span></div>' +
+      '<select class="sel2" data-act="size">' +
+      [10, 20, 30, 50, 0].map(function (n) {
+        return '<option value="' + n + '"' + (cfg.size === n ? " selected" : "") + '>' + (n === 0 ? "全部" : n + " 题") + '</option>';
+      }).join("") + '</select></div>' +
+      '<div class="setrow"><div class="tx"><b>音效反馈</b><span>答对 / 答错提示音</span></div>' +
+      '<button class="sw ' + (cfg.sound ? "on" : "") + '" data-act="toggleSound" aria-label="音效"></button></div>' +
+      '</div>';
+
+    h += '<div class="sec">数据</div>';
+    h += '<div class="card">' +
+      '<div class="setrow"><div class="tx"><b>导出进度</b><span>下载 JSON，可在其他设备导入</span></div>' +
+      '<button class="btn ghost sm" data-act="export">导出</button></div>' +
+      '<div class="setrow"><div class="tx"><b>导入进度</b><span>选择之前导出的 JSON 文件</span></div>' +
+      '<label class="btn ghost sm" style="cursor:pointer">导入<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label></div>' +
+      '<div class="setrow"><div class="tx"><b>清空全部进度</b><span>错题本、统计与考试记录一并删除</span></div>' +
+      '<button class="btn ghost sm" data-act="reset" style="color:var(--bad);border-color:var(--bad)">清空</button></div>' +
+      '</div>';
+
+    h += '<div class="sec">关于</div>';
+    h += '<div class="card" style="font-size:13.5px;line-height:1.8;color:var(--ink-2)">' +
+      '<p style="margin:0 0 10px"><b style="font-family:var(--f-head);font-size:15px;color:var(--ink)">题库构成</b></p>' +
+      '<div class="rowline"><span class="nm">试卷 D（带解析）</span><span class="v">50 题</span></div>' +
+      '<div class="rowline"><span class="nm">2025 期末真题回忆</span><span class="v">45 题</span></div>' +
+      '<div class="rowline"><span class="nm">乐学单元测试</span><span class="v">88 题</span></div>' +
+      '<div class="rowline"><span class="nm">MOOC 章节检测</span><span class="v">28 题</span></div>' +
+      '<div class="rowline"><span class="nm">考试题库回忆版</span><span class="v">43 题</span></div>' +
+      '<p style="margin:12px 0 0" class="dim">重复题目已按题干与选项合并；回忆版无官方答案的题目已按教材知识补全，若与老师给出的答案不一致，以课程为准。</p>' +
+      '</div>';
+    return h;
+  }
+
+  /* ---------------- 视图：结果 ---------------- */
+  function vResult() {
+    var r = S.result;
+    if (!r) return vHome();
+    var h = "";
+    if (r.kind === "exam") {
+      var pass = r.score >= 60;
+      h += '<div class="card rise"><div class="score">' +
+        '<div class="big">' + r.score + '<small> 分</small></div>' +
+        '<div class="verdict" style="color:' + (pass ? "var(--ok)" : "var(--accent-2)") + '">' +
+        (r.score >= 90 ? "优秀 · 稳了" : r.score >= 75 ? "良好 · 再接再厉" : pass ? "及格 · 补一补薄弱专题" : "不及格 · 建议回炉重练") +
+        '</div>' +
+        '<div class="dim" style="font-size:12.5px;margin-top:8px">答对 ' + r.got + " / " + r.total + " 题 · 用时 " + fmtClock(r.ms) + (r.auto ? " · 时间到自动交卷" : "") + '</div>' +
+        '</div></div>';
+      var wrongRows = r.rows.filter(function (x) { return !x.ok; });
+      if (wrongRows.length) {
+        h += '<div class="sec">错题回顾 · ' + wrongRows.length + '</div>';
+        h += wrongRows.map(function (x) {
+          var yourTxt = x.q.type === "fill"
+            ? esc(x.text)
+            : (x.sel || []).map(function (i) { return LET[i] + ". " + esc(x.q.options[i]); }).join("　");
+          return '<div class="list-item"><div class="st">' + esc(x.q.stem) + '</div>' +
+            '<div class="ans" style="font-size:13px;margin-top:6px"><span class="dim">正确答案：</span><b>' +
+            ansText(x.q) +
+            '</b></div>' +
+            '<div class="ans dim" style="font-size:12.5px;margin-top:2px">你的答案：' + (yourTxt || "（未作答）") + '</div>' +
+            (x.q.why ? '<div class="why" style="font-size:13px;color:var(--ink-2);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">' + esc(x.q.why) + '</div>' : '') +
+            '</div>';
+        }).join("");
+      } else {
+        h += '<div class="empty" style="margin-top:16px"><div class="e1">全对</div><div class="e2">这一套没有错题，可以换专题加难度了。</div></div>';
+      }
+      h += '<div class="dock"><button class="btn ghost" data-act="go" data-v="home">返回首页</button><span class="sp"></span>' +
+        '<button class="btn" data-act="go" data-v="stats">看统计</button>' +
+        '<button class="btn primary" data-act="start" data-mode="exam">再来一套</button></div>';
+    } else {
+      var acc = r.total ? Math.round(r.ok / r.total * 100) : 0;
+      h += '<div class="card rise"><div class="score">' +
+        '<div class="big">' + acc + '<small> %</small></div>' +
+        '<div class="verdict">本轮 ' + r.total + ' 题 · 答对 ' + r.ok + ' 题</div>' +
+        '</div></div>';
+      if (r.wrong.length) {
+        h += '<div class="sec">本轮错题 · ' + r.wrong.length + '</div>';
+        h += r.wrong.map(function (q) {
+          return '<div class="list-item"><div class="st">' + esc(q.stem) + '</div>' +
+            '<div class="ans" style="font-size:13px;margin-top:6px"><span class="dim">正确答案：</span><b>' +
+            ansText(q) +
+            '</b></div>' +
+            (q.why ? '<div class="why" style="font-size:13px;color:var(--ink-2);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">' + esc(q.why) + '</div>' : '') +
+            '</div>';
+        }).join("");
+      } else {
+        h += '<div class="empty" style="margin-top:16px"><div class="e1">全对</div><div class="e2">干得漂亮，可以再抽一轮。</div></div>';
+      }
+      h += '<div class="dock"><button class="btn ghost" data-act="go" data-v="home">返回首页</button><span class="sp"></span>' +
+        (r.wrong.length ? '<button class="btn primary" data-act="retryWrong">重练错题</button>' : '<button class="btn primary" data-act="start" data-mode="smart">再来一轮</button>') +
+        '</div>';
+    }
+    return h;
+  }
+
+  /* ---------------- 渲染 ---------------- */
+  var TABS = [
+    ["home", "首页"],
+    ["drill", "刷题"],
+    ["wrong", "错题"],
+    ["stats", "统计"],
+    ["me", "设置"]
+  ];
+
+  function renderTabs() {
+    var el = $("#tabs");
+    if (!el) return;
+    var wn = wrongList().length;
+    el.innerHTML = TABS.map(function (t) {
+      return '<button class="tab' + (S.view === t[0] || (S.view === "result" && t[0] === "drill") ? " on" : "") +
+        '" data-act="go" data-v="' + t[0] + '">' + t[1] +
+        (t[0] === "wrong" && wn ? '<span class="dot">' + wn + '</span>' : "") + '</button>';
+    }).join("");
+  }
+
+  function applyCfg() {
+    document.documentElement.setAttribute("data-theme", cfg.theme === "dark" ? "dark" : "light");
+    document.documentElement.style.setProperty("--fs", cfg.font + "px");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", cfg.theme === "dark" ? "#13120F" : "#1E3A8A");
+  }
+
+  function render() {
+    applyCfg();
+    renderTabs();
+    var chip = $("#hdrChip");
+    if (chip) chip.textContent = Q.length + " 题";
+    var views = { home: vHome, drill: vDrill, wrong: vWrong, stats: vStats, me: vMe, result: vResult };
+    var fn = views[S.view] || vHome;
+    var app = $("#app");
+    app.innerHTML = fn();
+    if (S.view === "drill" && cur() && cur().type === "fill" && !S.answered) {
+      var inp = $("#fillInput");
+      if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    }
+  }
+
+  /* ---------------- 交互 ---------------- */
+  function go(v) {
+    if (S.exam && v !== "drill") {
+      if (!window.confirm("正在模拟考试，离开将放弃本次答卷，确定吗？")) return;
+      clearTimer();
+      S.exam = false;
+    }
+    if (v === "drill" && !S.queue.length) { startDrill("smart", "all"); return; }
+    S.view = v;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    var q = cur();
+
+    if (act === "go") { go(el.getAttribute("data-v")); return; }
+    if (act === "start") {
+      var mode = el.getAttribute("data-mode");
+      var ch = el.getAttribute("data-ch") || "all";
+      if (mode === "exam") { startExam(); return; }
+      startDrill(mode, ch);
+      return;
+    }
+    if (act === "pick") { pick(+el.getAttribute("data-i")); return; }
+    if (act === "submitFill") { submitFill(); return; }
+    if (act === "next") { nextQ(false); return; }
+    if (act === "prev") { prevQ(); return; }
+    if (act === "fav") { toggleFav(); return; }
+    if (act === "examSubmit") {
+      if (window.confirm("确定交卷？未作答的题目按错处理。")) submitExam(false);
+      return;
+    }
+    if (act === "theme" || act === "toggleTheme") {
+      cfg.theme = cfg.theme === "dark" ? "light" : "dark";
+      save(K.cfg, cfg); applyCfg(); render();
+      return;
+    }
+    if (act === "toggleSound") {
+      cfg.sound = !cfg.sound; save(K.cfg, cfg); render();
+      return;
+    }
+    if (act === "practiceOne") {
+      var id = el.getAttribute("data-id");
+      var one = byId[id];
+      if (!one) return;
+      clearTimer();
+      S.exam = false; S.queue = [one]; S.i = 0; S.picked = []; S.fillText = "";
+      S.answered = false; S.sess = { n: 0, ok: 0, wrong: [] }; S.hist = []; S.result = null;
+      S.ch = one.ch; S.view = "drill"; render(); window.scrollTo(0, 0);
+      return;
+    }
+    if (act === "dropWrong") {
+      var p = P(el.getAttribute("data-id"));
+      p.inWrong = false; p.streak = 0;
+      save(K.prog, prog); render(); toast("已移出错题本");
+      return;
+    }
+    if (act === "dropFav") {
+      var pf = P(el.getAttribute("data-id"));
+      pf.fav = false;
+      save(K.prog, prog); render(); toast("已取消收藏");
+      return;
+    }
+    if (act === "retryWrong") {
+      var wl = S.result && S.result.wrong ? S.result.wrong.map(function (q) { return q.id; }) : [];
+      clearTimer();
+      S.exam = false;
+      S.queue = wl.map(function (id) { return byId[id]; }).filter(Boolean);
+      S.i = 0; S.picked = []; S.fillText = ""; S.answered = false;
+      S.sess = { n: 0, ok: 0, wrong: [] }; S.hist = []; S.result = null;
+      S.view = "drill"; render(); window.scrollTo(0, 0);
+      return;
+    }
+    if (act === "reset") {
+      if (!window.confirm("清空全部练习进度、错题本与考试记录？此操作不可撤销。")) return;
+      prog = {}; daily = {}; examHist = []; cursors = {};
+      save(K.prog, prog); save(K.daily, daily); save(K.exam, examHist); save(K.cursor, cursors);
+      toast("已清空"); render();
+      return;
+    }
+    if (act === "export") { exportJSON(); return; }
+  });
+
+  document.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el.id === "fillInput") {
+      S.fillText = el.value;
+      if (isExam()) {
+        var q = cur();
+        if (q) {
+          var rec = S.ans[q.id] || (S.ans[q.id] = { sel: [], text: "" });
+          rec.text = el.value;
+        }
+      }
+    }
+    if (el.id === "fontRange") {
+      cfg.font = +el.value; save(K.cfg, cfg); applyCfg();
+      var row = el.closest && el.closest(".setrow");
+      if (row) { var s = row.querySelector(".tx span"); if (s) s.textContent = "当前 " + cfg.font + " px"; }
+    }
+    if (el.id === "importFile" && el.files && el.files[0]) importJSON(el.files[0]);
+  });
+
+  document.addEventListener("change", function (e) {
+    if (e.target.getAttribute && e.target.getAttribute("data-act") === "size") {
+      cfg.size = +e.target.value; save(K.cfg, cfg);
+      toast("每轮题量已设为 " + (cfg.size === 0 ? "全部" : cfg.size + " 题"));
+    }
+  });
+
+  /* 键盘 */
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+      if (e.key === "Enter" && e.target.id === "fillInput") {
+        e.preventDefault();
+        if (isExam()) nextQ(true); else submitFill();
+      }
+      return;
+    }
+    if (S.view !== "drill") {
+      if (e.key === "1") go("home");
+      if (e.key === "2" && S.queue.length) go("drill");
+      if (e.key === "3") go("wrong");
+      if (e.key === "4") go("stats");
+      return;
+    }
+    var q = cur();
+    if (!q) return;
+    var k = e.key.toLowerCase();
+    if (/^[1-6]$/.test(k) && q.options) {
+      var i = +k - 1;
+      if (i < q.options.length) { e.preventDefault(); pick(i); }
+    } else if ("abcdef".indexOf(k) >= 0 && q.options) {
+      var j = "abcdef".indexOf(k);
+      if (j < q.options.length) { e.preventDefault(); pick(j); }
+    } else if (k === "enter" || k === " ") {
+      e.preventDefault();
+      if (!isExam() && !S.answered && q.type === "fill") submitFill();
+      else nextQ(false);
+    } else if (k === "f") { toggleFav(); }
+    else if (k === "arrowright") { nextQ(false); }
+    else if (k === "arrowleft") { prevQ(); }
+  });
+
+  /* 导入导出 */
+  function exportJSON() {
+    var data = {
+      v: 1, at: Date.now(), prog: prog, daily: daily, exam: examHist, cursor: cursors, cfg: cfg
+    };
+    var blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "aic-quiz-progress-" + dkey() + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast("已导出进度文件");
+  }
+
+  function importJSON(file) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var d = JSON.parse(rd.result);
+        if (!d || typeof d !== "object") throw new Error("bad");
+        if (d.prog && typeof d.prog === "object") {
+          Object.keys(d.prog).forEach(function (id) {
+            if (!byId[id]) return;
+            var v = d.prog[id];
+            if (!v || typeof v !== "object") return;
+            prog[id] = {
+              seen: +v.seen || 0, right: +v.right || 0, wrong: +v.wrong || 0,
+              ok: !!v.ok, inWrong: !!v.inWrong, fav: !!v.fav, streak: +v.streak || 0, at: +v.at || 0
+            };
+          });
+        }
+        if (d.daily && typeof d.daily === "object") {
+          Object.keys(d.daily).forEach(function (k) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+            var v = d.daily[k];
+            if (v && typeof v === "object") daily[k] = { n: +v.n || 0, r: +v.r || 0 };
+          });
+        }
+        if (Array.isArray(d.exam)) examHist = d.exam.slice(-30);
+        if (d.cursor && typeof d.cursor === "object") cursors = d.cursor;
+        if (d.cfg && typeof d.cfg === "object") {
+          if (d.cfg.theme === "dark" || d.cfg.theme === "light") cfg.theme = d.cfg.theme;
+          if (d.cfg.font >= 14 && d.cfg.font <= 19) cfg.font = d.cfg.font;
+          if (typeof d.cfg.sound === "boolean") cfg.sound = d.cfg.sound;
+        }
+        save(K.prog, prog); save(K.daily, daily); save(K.exam, examHist);
+        save(K.cursor, cursors); save(K.cfg, cfg);
+        toast("导入成功"); render();
+      } catch (err) { toast("文件格式不对，导入失败"); }
+    };
+    rd.readAsText(file);
+  }
+
+  /* 启动 */
+  applyCfg();
+  render();
+  if (!storeOK) toast("浏览器禁用了本地存储，进度只保存在当前页面");
+
+  // 供调试 / 二次开发使用：在控制台可直接调用
+  window.__AIC_QUIZ__ = {
+    go: go, startDrill: startDrill, startExam: startExam,
+    pick: pick, next: nextQ, prev: prevQ, submitExam: submitExam, finishSession: finishSession,
+    state: S, data: D
+  };
+})();
+
+</script>
+</body>
+</html>
